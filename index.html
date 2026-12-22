@@ -676,8 +676,6 @@ INV-6902"></textarea>
     function openBlankFormModal() {
       document.getElementById('blankForm').reset();
       blankQueue = [];
-      const signer = document.getElementById('signerHidden').value;
-      document.getElementById('blankSignerDisplay').innerText = `${signer} (แทน)`;
       document.getElementById('blankPayerBox').classList.add('hidden');
       document.getElementById('blankPayeeBox').classList.add('hidden');
       renderBlankQueue();
