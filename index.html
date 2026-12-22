@@ -2,758 +2,1339 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Smart Booking</title>
-  
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ระบบ 50 ทวิ VKT & TRANSPORT</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
   <style>
-    :root { --primary: #4f46e5; --primary-hover: #4338ca; --bg: #f1f5f9; --card-bg: #ffffff; --text: #1e293b; --text-muted: #64748b; --border: #e2e8f0; --input-bg: #f8fafc; --radius-lg: 16px; }
-    body { font-family: 'Prompt', sans-serif; background-color: var(--bg); color: var(--text); height: 100vh; margin: 0; display: flex; flex-direction: column; align-items: center; padding: 10px 0; overflow: hidden; }
-    .main-wrap { width: 96%; height: 100%; display: flex; flex-direction: column; background: var(--card-bg); border-radius: var(--radius-lg); box-shadow: 0 10px 25px rgba(0,0,0,0.05); padding: 1.25rem 1.5rem; border: 1px solid #fff; }
-    h2 { font-weight: 700; font-size: 1.4rem; color: #0f172a; margin: 0; display: flex; align-items: center; gap: 8px;}
-    .btn-main { background: var(--primary); border: none; color: white; padding: 8px 20px; font-size: 0.85rem; border-radius: 8px; font-weight: 500; transition: all 0.2s; white-space: nowrap; }
-    .btn-main:hover { background: var(--primary-hover); color: white; }
-    
-    .filter-zone { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 15px; margin-bottom: 10px; }
-    .filter-zone input, .filter-zone select { font-size: 0.8rem; border-color: #cbd5e1; }
-    
-    .table-container { flex: 1; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
-    .table-modern { margin: 0; width: 100%; min-width: 1100px; border-collapse: collapse; }
-    .table-modern th { background: #f1f5f9; color: var(--text-muted); font-weight: 600; padding: 10px 12px; font-size: 0.75rem; text-transform: uppercase; position: sticky; top: 0; z-index: 10; box-shadow: 0 1px 0 var(--border); white-space: nowrap; }
-    .table-modern td { padding: 8px 12px; vertical-align: middle; border-bottom: 1px solid var(--border); font-size: 0.8rem; }
-    
-    .sortable { cursor: pointer; user-select: none; transition: background-color 0.2s; }
-    .sortable:hover { background-color: #e2e8f0; color: #0f172a; }
-    .sort-icon { font-size: 0.65rem; color: #94a3b8; margin-left: 4px; display: inline-block; width: 10px; }
-    
-    .table-modern tbody tr:nth-child(even) { background-color: #f8fafc; }
-    .table-modern tbody tr:nth-child(odd) { background-color: #ffffff; }
-    .table-modern tbody tr:hover { background-color: #e2e8f0 !important; transition: background-color 0.2s; }
-    
-    .badge-4wheel { background-color: #10b981; color: white; } 
-    .badge-6wheel { background-color: #f59e0b; color: white; } 
-    .badge-6wheel-p { background-color: #e11d48; color: white; } 
-    .badge-10wheel { background-color: #0ea5e9; color: white; } 
-    .badge-10wheel-p { background-color: #8b5cf6; color: white; } 
-    .badge-trailer { background-color: #334155; color: white; } 
-    .badge-default { background-color: #94a3b8; color: white; } 
-
-    .form-label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; }
-    .form-control, .form-select { border-radius: 8px; font-size: 0.85rem; border: 1px solid #cbd5e1; }
-    .form-control:focus, .form-select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); }
-    .modal-content { border-radius: var(--radius-lg); border: none; }
-    .modal-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); }
-    .modal-body { padding: 1.5rem; }
-    .vehicle-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem; }
-    .action-btn { padding: 2px 8px; font-size: 0.75rem; border-radius: 6px; border: 1px solid var(--border); background: white; transition: 0.2s; }
-    .action-btn:hover { background: #f1f5f9; }
-    
-    @media (max-width: 768px) {
-      body { padding: 0; }
-      .main-wrap { width: 100%; border-radius: 0; padding: 1rem; }
-      .filter-zone { flex-direction: column; align-items: stretch !important; gap: 10px; }
-      .filter-zone .d-flex { flex-wrap: wrap; width: 100%; }
-      .filter-zone input, .filter-zone select { width: 100% !important; }
-      .modal-dialog { margin: 0; display: flex; align-items: flex-end; min-height: 100%; }
-      .modal-content { border-radius: 24px 24px 0 0; padding-bottom: env(safe-area-inset-bottom); }
-      .modal-body { max-height: 80vh; overflow-y: auto; }
+    :root {
+      --main-green: #198754;
+      --light-green: #e8f5e9;
+      --hover-green: #157347;
+      --bg-color: #f4f6f9;
     }
+    body {
+      background-color: var(--bg-color);
+      font-family: 'Sarabun', sans-serif;
+    }
+    .hidden { display: none !important; }
+    .loading-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(255, 255, 255, 0.9); z-index: 9999;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+    }
+    .text-green { color: var(--main-green) !important; }
+    .btn-green { background-color: var(--main-green); color: white; border: none; }
+    .btn-green:hover { background-color: var(--hover-green); color: white; }
+
+    .super-login-wrap {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background: linear-gradient(135deg, #e8f5e9, #a5d6a7, #81c784, #f4f6f9);
+      background-size: 400% 400%; animation: gradientShift 15s ease infinite;
+      display: flex; justify-content: center; align-items: center; overflow: hidden; z-index: 1000;
+    }
+    @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    .glowing-orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.6; animation: floatOrb 10s infinite alternate ease-in-out; }
+    .orb-1 { width: 400px; height: 400px; background: #38ef7d; top: -100px; left: -100px; }
+    .orb-2 { width: 500px; height: 500px; background: #11998e; bottom: -150px; right: -100px; animation-delay: -3s; }
+    .orb-3 { width: 300px; height: 300px; background: #ffeb3b; top: 40%; left: 60%; animation-delay: -5s; opacity: 0.4; }
+    @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(50px, 100px) scale(1.2); } }
+    .login-anim-wrapper { opacity: 0; transform: translateY(50px) scale(0.9); animation: superEnter 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; z-index: 10; }
+    @keyframes superEnter { to { opacity: 1; transform: translateY(0) scale(1); } }
+    .glass-card {
+      width: 420px; max-width: 92vw; padding: 50px 40px; background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 30px; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+      animation: floatCard 6s ease-in-out infinite;
+    }
+    @keyframes floatCard { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+    .login-icon { font-size: 4.5rem; background: -webkit-linear-gradient(45deg, #11998e, #38ef7d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: pulseIcon 2s infinite; filter: drop-shadow(0px 10px 10px rgba(25, 135, 84, 0.3)); }
+    @keyframes pulseIcon { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    .form-control-glass { background: rgba(255, 255, 255, 0.6); border: 2px solid transparent; border-radius: 15px; padding: 15px 20px; font-size: 1rem; transition: all 0.3s ease; box-shadow: inset 0 2px 5px rgba(0,0,0,0.02); }
+    .form-control-glass:focus { background: rgba(255, 255, 255, 0.9); border-color: #38ef7d; box-shadow: 0 0 15px rgba(56, 239, 125, 0.3); outline: none; }
+    .btn-super {
+      background: linear-gradient(90deg, #11998e, #38ef7d, #11998e); background-size: 200% auto; color: white; border: none; border-radius: 50px;
+      padding: 16px; font-size: 1.2rem; font-weight: 700; letter-spacing: 1px; transition: 0.5s; box-shadow: 0 10px 20px rgba(17, 153, 142, 0.4); position: relative; overflow: hidden;
+    }
+    .btn-super:hover { background-position: right center; transform: translateY(-3px); box-shadow: 0 15px 30px rgba(17, 153, 142, 0.6); color: white; }
+    .btn-super::before {
+      content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+      background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+      transform: skewX(-25deg); animation: shine 3s infinite;
+    }
+    @keyframes shine { 0% { left: -100%; } 20% { left: 200%; } 100% { left: 200%; } }
+
+    .dashboard-container { max-width: 95%; margin: 20px auto; padding-bottom: 20px; }
+    .navbar-center-menu { display: flex; justify-content: center; flex-grow: 1; }
+    .nav-pill-custom { border-radius: 50px; padding: 8px 30px; margin: 0 10px; color: rgba(255,255,255, 0.8) !important; font-weight: 500; border: 1px solid transparent; transition: all 0.3s ease; cursor: pointer; }
+    .nav-pill-custom:hover { background-color: rgba(255,255,255, 0.1); color: white !important; }
+    .nav-pill-custom.active { background-color: white !important; color: #198754 !important; font-weight: 700; box-shadow: 0 4px 10px rgba(0,0,0,0.15); transform: translateY(-1px); }
+    .stats-card { transition: transform 0.2s; border: none; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    .stats-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+    .card-icon-bg { width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 1.4rem; }
+    .table-container { max-height: 650px; overflow-y: auto; border-radius: 8px; }
+    .table-container-full { height: calc(100vh - 220px); overflow-y: auto; border-radius: 8px; }
+    .table th { position: sticky; top: 0; z-index: 10; white-space: nowrap; background-color: #f8f9fa; font-weight: 600; cursor: pointer; user-select: none; box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.1); }
+    .table th:hover { background-color: #e9ecef; color: #198754; }
+    .table td { vertical-align: middle; }
+    .sort-icon { font-size: 0.8em; margin-left: 5px; color: #ccc; }
+    .th-sort-active .sort-icon { color: #198754; }
+    .btn-action { font-size: 12px; padding: 2px 8px; }
+    .status-cancelled { color: #dc3545; text-decoration: line-through; background-color: #fff5f5 !important; opacity: 0.7; }
+    .cursor-pointer { cursor: pointer; }
+    .fade-in { animation: fadeIn 0.3s; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   </style>
 </head>
 <body>
+  <div id="loader" class="loading-overlay hidden">
+    <div class="spinner-border text-success" style="width: 3rem; height: 3rem;"></div>
+    <h5 class="mt-3 text-secondary" id="loadingText">กำลังโหลดข้อมูล...</h5>
+  </div>
 
-  <div class="main-wrap">
-    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-      <h2>🚚 Smart Booking</h2>
-      <div>
-        <button type="button" class="btn btn-success btn-sm me-2" onclick="triggerLineManual()">
-          <i class="fas fa-paper-plane"></i> ส่งสรุปงานเข้า LINE
-        </button>
-        <button type="button" class="btn-main" data-bs-toggle="modal" data-bs-target="#bookingModal">+ สร้างรายการ</button>
-      </div>
-    </div>
-
-    <div class="filter-zone d-flex justify-content-between align-items-center flex-wrap gap-2">
-      <div class="d-flex align-items-center gap-2">
-        <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="🔍 ค้นหา (ลูกค้า, ทะเบียน...)" style="width: 220px;" onkeyup="applyFilters()">
-        
-        <select id="filterYear" class="form-select form-select-sm" style="width: 90px;" onchange="applyFilters()">
-          <option value="">-- ปี --</option>
-        </select>
-        
-        <select id="filterMonth" class="form-select form-select-sm" style="width: 120px;" onchange="applyFilters()">
-          <option value="">-- เดือน --</option>
-          <option value="01">มกราคม</option><option value="02">กุมภาพันธ์</option><option value="03">มีนาคม</option>
-          <option value="04">เมษายน</option><option value="05">พฤษภาคม</option><option value="06">มิถุนายน</option>
-          <option value="07">กรกฎาคม</option><option value="08">สิงหาคม</option><option value="09">กันยายน</option>
-          <option value="10">ตุลาคม</option><option value="11">พฤศจิกายน</option><option value="12">ธันวาคม</option>
-        </select>
-
-        <select id="filterDay" class="form-select form-select-sm" style="width: 80px;" onchange="applyFilters()">
-          <option value="">- วัน -</option>
-          <script>
-            for (let i = 1; i <= 31; i++) {
-              let day = i.toString().padStart(2, '0');
-              document.write(`<option value="${day}">${day}</option>`);
-            }
-          </script>
-        </select>
-
-        <button class="btn btn-sm btn-light border text-muted" onclick="clearFilters()">ล้างค่า</button>
-      </div>
-      <div class="d-flex align-items-center gap-2">
-        <span class="text-muted" style="font-size: 0.75rem;">แสดง:</span>
-        <select id="limitSelect" class="form-select form-select-sm" style="width: 90px;" onchange="changeLimit()">
-          <option value="30">30</option>
-          <option value="50">50</option>
-          <option value="100">100</option>
-          <option value="all">ทั้งหมด</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="table-container">
-      <table class="table-modern">
-        <thead>
-          <tr>
-            <th class="text-center">จัดการ</th>
-            <th class="sortable" onclick="sortTable(1)">วันที่ <span class="sort-icon" id="sort-icon-1">↕</span></th>
-            <th class="sortable" onclick="sortTable(10)">เวลาขึ้นงาน <span class="sort-icon" id="sort-icon-10">↕</span></th>
-            <th class="sortable" onclick="sortTable(2)">ลูกค้า <span class="sort-icon" id="sort-icon-2">↕</span></th>
-            <th class="sortable" onclick="sortTable(3)">สถานที่รับ <span class="sort-icon" id="sort-icon-3">↕</span></th>
-            <th class="sortable" onclick="sortTable(4)">สถานที่ส่ง <span class="sort-icon" id="sort-icon-4">↕</span></th>
-            <th class="sortable text-center" onclick="sortTable(5)">คันที่/รวม <span class="sort-icon" id="sort-icon-5">↕</span></th>
-            <th class="sortable text-center" onclick="sortTable(6)">ประเภทรถ <span class="sort-icon" id="sort-icon-6">↕</span></th>
-            <th class="sortable" onclick="sortTable(7)">ทะเบียนรถ <span class="sort-icon" id="sort-icon-7">↕</span></th>
-            <th class="sortable" onclick="sortTable(8)">คนขับ <span class="sort-icon" id="sort-icon-8">↕</span></th>
-            <th class="sortable" onclick="sortTable(9)">หมายเหตุ <span class="sort-icon" id="sort-icon-9">↕</span></th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-      </table>
-    </div>
-
-    <div class="d-flex justify-content-between align-items-center mt-3 px-1 text-muted" style="font-size: 0.75rem;">
-      <div>พบข้อมูล <span id="showingCount" class="fw-bold text-dark">0</span> จาก <span id="totalCount">0</span> รายการ</div>
-      <div class="d-flex gap-2 align-items-center">
-        <button class="btn btn-sm btn-light border" onclick="prevPage()">◀ ก่อนหน้า</button>
-        <span id="pageInfo" class="fw-medium text-dark">หน้า 1/1</span>
-        <button class="btn btn-sm btn-light border" onclick="nextPage()">ถัดไป ▶</button>
+  <div id="loginSection" class="super-login-wrap">
+    <div class="glowing-orb orb-1"></div>
+    <div class="glowing-orb orb-2"></div>
+    <div class="glowing-orb orb-3"></div>
+    <div class="login-anim-wrapper">
+      <div class="glass-card">
+        <div class="text-center mb-4">
+          <i class="fas fa-leaf login-icon mb-3"></i>
+          <h2 class="fw-bold text-dark" style="letter-spacing: -0.5px;">VKT 50 ทวิ</h2>
+          <p class="text-success fw-semibold small text-uppercase" style="letter-spacing: 2px;">Secure Login</p>
+        </div>
+        <div class="mb-3 position-relative">
+          <input type="text" id="userInput" class="form-control form-control-glass w-100" placeholder="ชื่อผู้ใช้งาน" autocomplete="off">
+          <i class="fas fa-user position-absolute text-muted" style="right: 20px; top: 18px;"></i>
+        </div>
+        <div class="mb-4 position-relative">
+          <input type="password" id="passInput" class="form-control form-control-glass w-100" placeholder="รหัสผ่าน" onkeypress="handleLoginKey(event)">
+          <i class="fas fa-lock position-absolute text-muted" style="right: 20px; top: 18px;"></i>
+        </div>
+        <button id="loginBtn" onclick="doLogin()" class="btn btn-super w-100 mt-2">เข้าสู่ระบบ <i class="fas fa-arrow-right ms-2"></i></button>
       </div>
     </div>
   </div>
 
-  <div class="modal fade" id="bookingModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title fw-bold">เพิ่มรายการ Booking</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <form id="bookingForm">
-            <div class="row g-3 mb-3">
-              <div class="col-md-4">
-                <label class="form-label">วันที่เริ่มงาน</label>
-                <input type="date" class="form-control" name="date" required>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label">เวลาขึ้นงาน (พิมพ์ข้อความอิสระได้)</label>
-                <input type="text" class="form-control" name="time" placeholder="เช่น 08:00 หรือ กะดึก">
-              </div>
-              <div class="col-md-4">
-                <label class="form-label">จำนวนรถทั้งหมด (ใน 1 บิล)</label>
-                <input type="number" class="form-control" name="qty" id="qtyInput" value="1" min="1" max="20" onchange="generateVehicleFields()" required>
-              </div>
-              <div class="col-md-12">
-                <label class="form-label">ลูกค้า</label>
-                <div class="input-group">
-                  <select class="form-select" id="customerSelect" name="customer" required><option value="">-- เลือกลูกค้า --</option></select>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label">สถานที่รับ</label>
-                <div class="input-group">
-                  <select class="form-select" id="pickupSelect" name="pickup" required><option value="">-- เลือกสถานที่รับ --</option></select>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label">สถานที่ส่ง (พิมพ์ค้นหาได้)</label>
-                <div class="input-group">
-                  <input type="text" class="form-control" list="dropoffOptions" name="dropoff" placeholder="-- พิมพ์หรือเลือก --" autocomplete="off" required>
-                  <datalist id="dropoffOptions"></datalist>
-                </div>
-              </div>
-              <div class="col-md-12 mt-3">
-                <label class="form-label">หมายเหตุ / รายละเอียดเพิ่มเติม</label>
-                <input type="text" class="form-control" name="remark" placeholder="ระบุรายละเอียดเพิ่มเติม (ถ้ามี)">
-              </div>
-            </div>
-            <hr class="my-4 text-muted">
-            <h6 class="fw-bold mb-3 text-primary" style="font-size:0.9rem;">รายละเอียดรถและคนขับ (ระบุทีละคัน)</h6>
-            <div id="vehicleContainer"></div>
-          </form>
-        </div>
-        <div class="modal-footer bg-light border-top-0">
-          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">ยกเลิก</button>
-          <button type="button" class="btn-main" onclick="submitForm()" id="saveBtn">บันทึกข้อมูล</button>
+  <div id="appSection" class="hidden">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top py-2" style="z-index: 1000;">
+      <div class="container-fluid px-4">
+        <a class="navbar-brand fw-bold" href="#"><i class="fas fa-leaf me-2"></i>VKT 50 ทวิ Dash Board</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <div class="navbar-center-menu my-3 my-lg-0">
+            <ul class="navbar-nav d-flex flex-row justify-content-center w-100">
+              <li class="nav-item"><a class="nav-link nav-pill-custom active" id="nav-dashboard" onclick="switchMainTab('dashboard')"><i class="fas fa-tachometer-alt me-2"></i> หน้าหลัก</a></li>
+              <li class="nav-item"><a class="nav-link nav-pill-custom" id="nav-settings" onclick="switchMainTab('settings')"><i class="fas fa-database me-2"></i> ฐานข้อมูล</a></li>
+            </ul>
+          </div>
+          <div class="d-flex align-items-center justify-content-end">
+            <span id="userInfoDisplay" class="text-white me-3 small d-none d-lg-block"><i class="fas fa-user-circle me-1"></i> User</span>
+            <button class="btn btn-light btn-sm rounded-pill px-3 text-success fw-bold" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> ออก</button>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
+    </nav>
 
-  <div class="modal fade" id="editModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title fw-bold text-primary">✏️ แก้ไขข้อมูล (เลขงาน: <span id="displayEditJobNo"></span>)</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <form id="editForm">
-            <input type="hidden" id="editRowId">
-            <input type="hidden" id="editJobNo"> 
-            
-            <div class="row g-3">
-              <div class="col-md-4">
-                <label class="form-label">วันที่เริ่มงาน</label>
-                <input type="date" class="form-control" id="editDate" required>
+    <div class="dashboard-container">
+      <div id="view-dashboard">
+        <div class="card border-0 shadow-sm bg-white mb-4">
+          <div class="card-body py-3">
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <div class="d-flex align-items-center">
+                <i class="fas fa-calendar-alt text-muted me-2"></i>
+                <select id="filterYear" class="form-select form-select-sm" style="width: auto;" onchange="applyDashboardFilters()"></select>
               </div>
-              <div class="col-md-4">
-                <label class="form-label">เวลาขึ้นงาน</label>
-                <input type="text" class="form-control" id="editTime">
-              </div>
-              <div class="col-md-4">
-                <label class="form-label">คันที่/รวม (เช่น 1/3)</label>
-                <input type="text" class="form-control" id="editQty" required>
-              </div>
-              <div class="col-md-12">
-                <label class="form-label">ลูกค้า</label>
-                <select class="form-select" id="editCustomer" required><option value="">-- เลือกลูกค้า --</option></select>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label">สถานที่รับ</label>
-                <select class="form-select" id="editPickup" required><option value="">-- เลือกสถานที่รับ --</option></select>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label">สถานที่ส่ง</label>
-                <input type="text" class="form-control" list="editDropoffOptions" id="editDropoff" autocomplete="off" required>
-                <datalist id="editDropoffOptions"></datalist>
-              </div>
-              
-              <div class="col-md-4">
-                <label class="form-label">ประเภทรถ (คันนี้)</label>
-                <select class="form-select" id="editType" required>
-                  <option value="4 ล้อ">4 ล้อ</option><option value="6 ล้อ">6 ล้อ</option><option value="6 ล้อพ่วง">6 ล้อพ่วง</option>
-                  <option value="10 ล้อ">10 ล้อ</option><option value="10 ล้อพ่วง">10 ล้อพ่วง</option><option value="เทรลเลอร์">เทรลเลอร์</option>
+              <div class="d-flex align-items-center">
+                <select id="filterMonth" class="form-select form-select-sm" style="width: auto;" onchange="applyDashboardFilters()">
+                  <option value="all">ทุกเดือน</option>
+                  <option value="0">มกราคม</option><option value="1">กุมภาพันธ์</option><option value="2">มีนาคม</option>
+                  <option value="3">เมษายน</option><option value="4">พฤษภาคม</option><option value="5">มิถุนายน</option>
+                  <option value="6">กรกฎาคม</option><option value="7">สิงหาคม</option><option value="8">กันยายน</option>
+                  <option value="9">ตุลาคม</option><option value="10">พฤศจิกายน</option><option value="11">ธันวาคม</option>
                 </select>
               </div>
-              <div class="col-md-4">
-                <label class="form-label">ทะเบียนรถ (คันนี้)</label>
-                <select class="form-select" id="editPlate" required onchange="autoFillEditDriver()"><option value="">-- เลือกทะเบียน --</option></select>
+              <div class="d-flex align-items-center border-start ps-3">
+                <i class="fas fa-user text-muted me-2"></i>
+                <select id="filterUser" class="form-select form-select-sm" style="width: auto;" onchange="applyDashboardFilters()">
+                  <option value="all">ผู้ทำรายการ (ทั้งหมด)</option>
+                </select>
               </div>
-              <div class="col-md-4">
-                <label class="form-label">คนขับ (แก้ไขได้)</label>
-                <input type="text" class="form-control" id="editDriver" required>
+              <div class="d-flex align-items-center border-start ps-3">
+                <i class="fas fa-search text-muted me-2"></i>
+                <input type="text" id="searchRunId" class="form-control form-control-sm" placeholder="ค้นหาเลขที่..." style="width: 150px;" onkeyup="applyDashboardFilters()">
               </div>
-              <div class="col-md-12">
-                <label class="form-label">หมายเหตุ</label>
-                <input type="text" class="form-control" id="editRemark">
+              <div class="d-flex align-items-center border-start ps-3">
+                <span class="text-muted small me-2">แสดง:</span>
+                <select id="pageSize" class="form-select form-select-sm" style="width: auto;" onchange="applyDashboardFilters()">
+                  <option value="30">30</option><option value="50">50</option><option value="100">100</option><option value="all">ทั้งหมด</option>
+                </select>
               </div>
+              <div class="ms-auto"></div>
+              <button class="btn btn-sm btn-light text-secondary border" onclick="reloadData()" title="รีเฟรชข้อมูล"><i class="fas fa-sync-alt"></i></button>
+              <button class="btn btn-sm btn-outline-success fw-bold px-3 shadow-sm" onclick="openBlankFormModal()"><i class="fas fa-file-alt me-1"></i> สร้างฟอร์มเปล่า</button>
+              <button class="btn btn-sm btn-success fw-bold px-3 shadow-sm" onclick="openCreateModal()"><i class="fas fa-plus me-1"></i> สร้างรายการใหม่</button>
             </div>
-          </form>
+          </div>
         </div>
-        <div class="modal-footer bg-light border-top-0">
-          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">ยกเลิก</button>
-          <button type="button" class="btn-main" onclick="submitEditForm()" id="editSaveBtn">อัปเดตข้อมูล</button>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  
-  <script>
-    const GAS_URL = "https://script.google.com/macros/s/AKfycbyZ2wgme02m-aJOmdChLErNbZmBkbu90p4gAB_t11ctWS3TBXwW3iZC7Jsfn8GQzEz6/exec"; 
-
-    let vehicleList = [];
-    let vehicleOptionsHTML = '<option value="">-- เลือกทะเบียน --</option>';
-    let allDashboardData = []; 
-    let filteredData = [];     
-    let currentPage = 1;
-    let currentLimit = 30;
-    
-    let currentSortCol = -1;
-    let sortAscending = true;
-
-    window.onload = async function() {
-      Swal.fire({ title: 'กำลังโหลดข้อมูล...', allowOutsideClick: false, didOpen: () => { Swal.showLoading() } });
-      try {
-        const response = await fetch(GAS_URL + "?action=getInitialData");
-        const data = await response.json();
-        
-        if(data.dashboard.length > 1) {
-          allDashboardData = data.dashboard.slice(1).reverse();
-          extractAvailableYears(allDashboardData); 
-        }
-
-        const now = new Date();
-        const currentYearStr = now.getFullYear().toString();
-        const currentMonthStr = (now.getMonth() + 1).toString().padStart(2, '0');
-        
-        document.getElementById('filterMonth').value = currentMonthStr;
-        if(document.getElementById('filterYear').querySelector(`option[value="${currentYearStr}"]`)){
-          document.getElementById('filterYear').value = currentYearStr;
-        }
-
-        applyFilters(); 
-        processVehicles(data.vehicles);
-        
-        populateDropdown("customerSelect", data.master.customers, "-- เลือกลูกค้า --");
-        populateDropdown("editCustomer", data.master.customers, "-- เลือกลูกค้า --");
-        populateDropdown("pickupSelect", data.master.pickups, "-- เลือกสถานที่รับ --");
-        populateDropdown("editPickup", data.master.pickups, "-- เลือกสถานที่รับ --");
-        populateDatalist("dropoffOptions", data.master.dropoffs);
-        populateDatalist("editDropoffOptions", data.master.dropoffs);
-        
-        document.getElementById("editPlate").innerHTML = vehicleOptionsHTML;
-        generateVehicleFields(); 
-        Swal.close();
-      } catch (err) {
-        Swal.fire('ข้อผิดพลาด', 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้: ' + err.message, 'error');
-      }
-    };
-
-    function extractAvailableYears(dataList) {
-      let years = new Set();
-      dataList.forEach(row => {
-        let dateStr = row[1];
-        if (dateStr) {
-          let match = String(dateStr).match(/\d{4}/); 
-          if (match) years.add(match[0]);
-        }
-      });
-      let yearSelect = document.getElementById("filterYear");
-      let sortedYears = Array.from(years).sort().reverse();
-      sortedYears.forEach(year => {
-        yearSelect.innerHTML += `<option value="${year}">${year}</option>`;
-      });
-    }
-
-    function applyFilters() {
-      const search = document.getElementById('searchInput').value.toLowerCase();
-      const fYear = document.getElementById('filterYear').value;
-      const fMonth = document.getElementById('filterMonth').value;
-      const fDay = document.getElementById('filterDay').value;
-
-      filteredData = allDashboardData.filter(row => {
-        const rowText = row.join(' ').toLowerCase();
-        const matchSearch = search === '' || rowText.includes(search);
-        
-        let matchDate = true;
-        let dateVal = String(row[1] || '');
-        let dDate = new Date(dateVal);
-        
-        if (dateVal && !isNaN(dDate.getTime())) {
-          let rowYear = dDate.getFullYear().toString();
-          let rowMonth = (dDate.getMonth() + 1).toString().padStart(2, '0');
-          let rowDay = dDate.getDate().toString().padStart(2, '0');
-
-          if (fYear && rowYear !== fYear) matchDate = false;
-          if (fMonth && rowMonth !== fMonth) matchDate = false;
-          if (fDay && rowDay !== fDay) matchDate = false;
-        } else {
-           if (fYear && !dateVal.includes(fYear)) matchDate = false;
-           if (fMonth && !dateVal.includes("-" + fMonth + "-") && !dateVal.includes("/" + fMonth + "/")) matchDate = false;
-           if (fDay && !dateVal.startsWith(fDay) && !dateVal.includes("-" + fDay) && !dateVal.includes("/" + fDay)) matchDate = false;
-        }
-
-        return matchSearch && matchDate;
-      });
-
-      if (currentSortCol !== -1) {
-        doSortArray();
-      }
-
-      currentPage = 1; 
-      renderTablePage();
-    }
-
-    function sortTable(colIndex) {
-      if (currentSortCol === colIndex) {
-        sortAscending = !sortAscending;
-      } else {
-        currentSortCol = colIndex;
-        sortAscending = true;
-      }
-      
-      doSortArray();
-      currentPage = 1;
-      renderTablePage();
-      updateSortIcons(colIndex);
-    }
-
-    function doSortArray() {
-      filteredData.sort((a, b) => {
-        let valA = a[currentSortCol] ? a[currentSortCol].toString().trim() : '';
-        let valB = b[currentSortCol] ? b[currentSortCol].toString().trim() : '';
-        
-        if(valA.startsWith("'")) valA = valA.substring(1);
-        if(valB.startsWith("'")) valB = valB.substring(1);
-
-        return sortAscending 
-             ? valA.localeCompare(valB, 'th', {numeric: true}) 
-             : valB.localeCompare(valA, 'th', {numeric: true});
-      });
-    }
-
-    function updateSortIcons(colIndex) {
-      document.querySelectorAll('.sort-icon').forEach(icon => icon.innerHTML = '↕');
-      const activeIcon = document.getElementById('sort-icon-' + colIndex);
-      if(activeIcon) {
-        activeIcon.innerHTML = sortAscending ? '▲' : '▼';
-        activeIcon.style.color = '#4f46e5'; 
-      }
-    }
-
-    function changeLimit() {
-      const val = document.getElementById('limitSelect').value;
-      currentLimit = val === 'all' ? 'all' : parseInt(val);
-      currentPage = 1;
-      renderTablePage();
-    }
-
-    function clearFilters() {
-      document.getElementById('searchInput').value = '';
-      document.getElementById('filterYear').value = '';
-      document.getElementById('filterMonth').value = '';
-      document.getElementById('filterDay').value = '';
-      applyFilters();
-    }
-    
-    function getBadgeClass(type) {
-      if(!type) return "badge-default";
-      if(type.includes("4 ล้อ")) return "badge-4wheel";
-      if(type.includes("6 ล้อพ่วง")) return "badge-6wheel-p";
-      if(type.includes("6 ล้อ")) return "badge-6wheel";
-      if(type.includes("10 ล้อพ่วง")) return "badge-10wheel-p";
-      if(type.includes("10 ล้อ")) return "badge-10wheel";
-      if(type.includes("เทรลเลอร์")) return "badge-trailer";
-      return "badge-default";
-    }
-
-    function renderTablePage() {
-      const tbody = document.getElementById('tableBody');
-      tbody.innerHTML = '';
-      
-      if (filteredData.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="11" class="text-center text-muted py-5">ไม่พบข้อมูล</td></tr>';
-        document.getElementById('showingCount').innerText = 0;
-        document.getElementById('totalCount').innerText = allDashboardData.length;
-        document.getElementById('pageInfo').innerText = 'หน้า 1/1';
-        return;
-      }
-
-      const limit = currentLimit === 'all' ? filteredData.length : currentLimit;
-      const totalPages = Math.ceil(filteredData.length / limit);
-      const startIndex = (currentPage - 1) * limit;
-      const endIndex = Math.min(startIndex + limit, filteredData.length);
-
-      let html = '';
-      for (let i = startIndex; i < endIndex; i++) {
-        let row = filteredData[i];
-        let displayQty = row[5] || '1/1';
-        if(displayQty.toString().startsWith("'")) displayQty = displayQty.substring(1);
-
-        let typeText = row[6] || '-';
-        let badgeClass = getBadgeClass(typeText);
-
-        html += `<tr>
-          <td class="text-center" style="white-space: nowrap;">
-            <button class="action-btn text-primary" onclick="openEditModal(${i})" title="แก้ไข">✏️</button>
-            <button class="action-btn text-danger ms-1" onclick="deleteBooking(${row[11]})" title="ลบ">🗑️</button>
-          </td>
-          <td style="white-space: nowrap;">${row[1] || ''}</td>
-          <td style="white-space: nowrap;">${row[10] || '-'}</td>
-          <td class="fw-medium">${row[2] || ''}</td>
-          <td>${row[3] || ''}</td>
-          <td>${row[4] || ''}</td>
-          <td class="text-center fw-bold text-primary">${displayQty}</td>
-          <td class="text-center"><span class="badge ${badgeClass} rounded-pill px-2 py-1">${typeText}</span></td>
-          <td class="fw-bold text-dark" style="white-space: nowrap;">${row[7] || ''}</td>
-          <td style="white-space: nowrap;">${row[8] || ''}</td>
-          <td><span class="text-muted d-inline-block text-truncate" style="max-width: 120px;" title="${row[9] || ''}">${row[9] || '-'}</span></td>
-        </tr>`;
-      }
-      tbody.innerHTML = html;
-      document.getElementById('showingCount').innerText = endIndex - startIndex;
-      document.getElementById('totalCount').innerText = filteredData.length;
-      document.getElementById('pageInfo').innerText = `หน้า ${currentPage}/${totalPages}`;
-    }
-
-    function prevPage() { if (currentPage > 1) { currentPage--; renderTablePage(); } }
-    function nextPage() {
-      const limit = currentLimit === 'all' ? filteredData.length : currentLimit;
-      const totalPages = Math.ceil(filteredData.length / limit);
-      if (currentPage < totalPages) { currentPage++; renderTablePage(); }
-    }
-
-    function processVehicles(data) {
-      vehicleList = data;
-      vehicleOptionsHTML = '<option value="">-- เลือกทะเบียน --</option>';
-      data.forEach(row => { if(row[0]) vehicleOptionsHTML += `<option value="${row[0]}">${row[0]} ${row[1] ? `(${row[1]})` : ''}</option>`; });
-    }
-
-    function generateVehicleFields() {
-      const qty = parseInt(document.getElementById('qtyInput').value) || 1;
-      const container = document.getElementById('vehicleContainer');
-      container.innerHTML = ''; 
-      const carTypes = ['4 ล้อ', '6 ล้อ', '6 ล้อพ่วง', '10 ล้อ', '10 ล้อพ่วง', 'เทรลเลอร์'];
-      let typeOptions = '<option value="">-- เลือกประเภทรถ --</option>';
-      carTypes.forEach(t => typeOptions += `<option value="${t}">${t}</option>`);
-
-      for(let i = 1; i <= qty; i++) {
-        container.innerHTML += `
-          <div class="vehicle-card mb-3">
-            <h6 class="fw-bold text-dark mb-2" style="font-size:0.85rem;">🚘 รถคันที่ ${i} (จากทั้งหมด ${qty} คัน)</h6>
-            <div class="row g-2">
-              <div class="col-md-4">
-                <label class="form-label">ประเภท</label>
-                <select class="form-select form-select-sm v-type" required>${typeOptions}</select>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label">ทะเบียน</label>
-                <select class="form-select form-select-sm v-plate" onchange="autoFillDriver(this, ${i})" required>${vehicleOptionsHTML}</select>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label">คนขับ (แก้ไขได้)</label>
-                <input type="text" class="form-control form-control-sm v-driver" id="driverInput${i}" required>
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <div class="card stats-card h-100">
+              <div class="card-body d-flex align-items-center p-4">
+                <div class="card-icon-bg bg-primary bg-opacity-10 text-primary me-3"><i class="fas fa-file-invoice"></i></div>
+                <div>
+                  <h6 class="text-muted mb-1 small text-uppercase fw-bold">รายการที่ออก (ฉบับ)</h6>
+                  <h3 class="fw-bold text-dark mb-0" id="sumCountDisplay">0</h3>
+                </div>
               </div>
             </div>
           </div>
-        `;
+          <div class="col-md-4">
+            <div class="card stats-card h-100">
+              <div class="card-body d-flex align-items-center p-4">
+                <div class="card-icon-bg bg-warning bg-opacity-10 text-warning me-3"><i class="fas fa-hand-holding-usd"></i></div>
+                <div>
+                  <h6 class="text-muted mb-1 small text-uppercase fw-bold">รวมภาษีหัก ณ ที่จ่าย</h6>
+                  <h3 class="fw-bold text-dark mb-0" id="sumTaxDisplay">0.00</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card stats-card h-100">
+              <div class="card-body d-flex align-items-center p-4">
+                <div class="card-icon-bg bg-success bg-opacity-10 text-success me-3"><i class="fas fa-coins"></i></div>
+                <div>
+                  <h6 class="text-muted mb-1 small text-uppercase fw-bold">รวมยอดเงินสุทธิ</h6>
+                  <h3 class="fw-bold text-dark mb-0" id="sumTotalDisplay">0.00</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+          <div class="table-container">
+            <table class="table table-hover align-middle mb-0 text-center">
+              <thead class="table-light">
+                <tr>
+                  <th width="10%" onclick="sortData('runId')">เลขที่ <i class="fas fa-sort sort-icon" id="sort-runId"></i></th>
+                  <th width="10%" onclick="sortData('dateRaw')">วันที่ <i class="fas fa-sort sort-icon" id="sort-dateRaw"></i></th>
+                  <th width="18%" class="text-start" onclick="sortData('payer')">ลูกค้า (ผู้จ่าย) <i class="fas fa-sort sort-icon" id="sort-payer"></i></th>
+                  <th width="18%" class="text-start" onclick="sortData('payee')">ผู้รับเงิน <i class="fas fa-sort sort-icon" id="sort-payee"></i></th>
+                  <th width="10%" class="text-end" onclick="sortData('total')">ยอดสุทธิ <i class="fas fa-sort sort-icon" id="sort-total"></i></th>
+                  <th width="8%" class="text-end" onclick="sortData('tax')">ภาษี <i class="fas fa-sort sort-icon" id="sort-tax"></i></th>
+                  <th width="10%">ผู้ทำรายการ</th>
+                  <th width="10%">สถานะ</th>
+                  <th width="6%">PDF</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody"></tbody>
+            </table>
+          </div>
+          <div class="card-footer bg-white border-top-0 py-3 text-muted small d-flex justify-content-between align-items-center">
+            <span id="pageInfo">กำลังโหลด...</span>
+            <span id="recordCount"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-settings" class="hidden">
+        <div class="card shadow-sm border-0 rounded-3" style="height: 100%;">
+          <div class="card-header bg-white border-bottom py-3">
+            <div class="d-flex justify-content-between align-items-center">
+              <ul class="nav nav-pills" id="settingTabs">
+                <li class="nav-item me-2"><button class="btn btn-outline-success active fw-bold" onclick="switchSubTab(event, 'payer')">🏢 รายชื่อลูกค้า</button></li>
+                <li class="nav-item"><button class="btn btn-outline-secondary" onclick="switchSubTab(event, 'payee')">👥 รายชื่อผู้รับเงิน</button></li>
+              </ul>
+              <button class="btn btn-sm btn-success px-3" onclick="openModalData('add')"><i class="fas fa-plus me-1"></i> เพิ่มข้อมูล</button>
+            </div>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <div class="mb-3 position-relative w-50">
+              <i class="fas fa-search position-absolute text-muted" style="top: 10px; left: 10px;"></i>
+              <input type="text" id="settingSearch" class="form-control ps-5" placeholder="ค้นหาชื่อ หรือ เลขผู้เสียภาษี..." onkeyup="filterSettingsTable()">
+            </div>
+            <div class="table-container-full">
+              <table class="table table-bordered table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th class="text-center" width="25%">ชื่อบริษัท/บุคคล</th>
+                    <th class="text-center" width="15%">เลขผู้เสียภาษี</th>
+                    <th class="text-center" width="50%">ที่อยู่</th>
+                    <th class="text-center" width="10%">จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="settingsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="blankFormModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title"><i class="fas fa-file-alt me-2"></i>สร้างฟอร์ม 50 ทวิ เปล่า</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body bg-light">
+          <form id="blankForm" onsubmit="submitBlankForm(event)">
+            <div class="card mb-3 shadow-sm border-0">
+              <div class="card-body py-2">
+                <div class="small text-muted">ผู้กระทำการแทน (ใส่ให้อัตโนมัติ)</div>
+                <div class="fw-bold text-success" id="blankSignerDisplay">...</div>
+              </div>
+            </div>
+
+            <div class="card mb-3 shadow-sm border-0">
+              <div class="card-body">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="blankIncludePayer" onchange="toggleBlankPayer()">
+                  <label class="form-check-label fw-bold text-dark" for="blankIncludePayer">ใส่ข้อมูลผู้หัก (ลูกค้า)</label>
+                </div>
+                <div id="blankPayerBox" class="mt-2 hidden fade-in">
+                  <input class="form-control form-control-sm" list="payerListOptions" id="blankPayerInput" placeholder="พิมพ์หรือเลือกชื่อลูกค้า...">
+                </div>
+              </div>
+            </div>
+
+            <div class="card mb-3 shadow-sm border-0">
+              <div class="card-body">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="blankIncludePayee" onchange="toggleBlankPayee()">
+                  <label class="form-check-label fw-bold text-dark" for="blankIncludePayee">ใส่ข้อมูลผู้ถูกหัก (ผู้รับเงิน)</label>
+                </div>
+                <div id="blankPayeeBox" class="mt-2 hidden fade-in">
+                  <input class="form-control form-control-sm" list="payeeListOptions" id="blankPayeeInput" placeholder="พิมพ์หรือเลือกชื่อผู้รับเงิน...">
+                </div>
+              </div>
+            </div>
+
+            <div class="card shadow-sm border-0">
+              <div class="card-body py-2">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="blankStampOption">
+                  <label class="form-check-label small text-secondary" for="blankStampOption"><i class="fas fa-stamp me-1"></i> ประทับตราอิเล็กทรอนิกส์</label>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer bg-white border-top px-3 py-2">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button>
+          <button type="submit" form="blankForm" class="btn btn-success fw-bold px-4"><i class="fas fa-file-pdf me-1"></i> สร้าง PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="createModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title" id="createModalTitle"><i class="fas fa-file-invoice me-2"></i>สร้างใบหัก ณ ที่จ่าย</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body bg-light">
+          <form id="taxForm" onsubmit="handleFormSubmit(event)">
+            <input type="hidden" id="formMode" value="create">
+            <input type="hidden" name="editRunId" id="editRunId" value="">
+            <div class="card mb-3 shadow-sm border-0">
+              <div class="card-body">
+                <h6 class="text-success fw-bold border-bottom pb-2">1. ข้อมูลผู้จ่ายเงิน (ลูกค้า)</h6>
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label small">ชื่อลูกค้า (ค้นหา)</label>
+                    <input class="form-control" list="payerListOptions" id="payerInput" placeholder="พิมพ์ชื่อบริษัท..." onchange="updatePayerDetails()" required>
+                    <datalist id="payerListOptions"></datalist>
+                    <input type="hidden" name="payerName" id="payerName">
+                    <input type="hidden" name="payerId" id="payerId">
+                    <input type="hidden" name="payerAddress" id="payerAddress">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card mb-3 shadow-sm border-0">
+              <div class="card-body">
+                <h6 class="text-success fw-bold border-bottom pb-2">2. ข้อมูลผู้รับเงิน</h6>
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label class="form-label small">วันที่ออกใบเสร็จ</label>
+                    <input type="date" name="incomeDate" id="incomeDate" class="form-control" required>
+                  </div>
+                  <div class="col-md-8">
+                    <label class="form-label small">ชื่อผู้รับเงิน (ค้นหา)</label>
+                    <input class="form-control" list="payeeListOptions" id="payeeInput" placeholder="พิมพ์ชื่อผู้รับเงิน..." onchange="updatePayeeDetails()" required>
+                    <datalist id="payeeListOptions"></datalist>
+                    <input type="hidden" name="payeeName" id="payeeName">
+                    <input type="hidden" name="payeeId" id="payeeId">
+                    <input type="hidden" name="payeeAddress" id="payeeAddress">
+                  </div>
+                  <div class="col-md-6"><input type="text" id="showPayeeId" class="form-control bg-light form-control-sm" placeholder="เลขภาษี" readonly></div>
+                  <div class="col-md-6"><input type="text" id="showPayeeAddr" class="form-control bg-light form-control-sm" placeholder="ที่อยู่" readonly></div>
+                </div>
+              </div>
+            </div>
+            <div class="card mb-3 shadow-sm border-0">
+              <div class="card-body">
+                <h6 class="text-success fw-bold border-bottom pb-2">3. รายละเอียดเงิน</h6>
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label class="form-label small">ยอดเงินจ่าย <span class="text-danger fw-bold">(ก่อน VAT)</span></label>
+                    <input type="number" name="amount" id="amount" class="form-control" step="0.01" required oninput="calculateTax()" placeholder="ระบุยอด">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small">หักภาษี (%)</label>
+                    <select id="taxRate" class="form-select" onchange="calculateTax()">
+                      <option value="3" selected>3% (ค่าบริการ)</option>
+                      <option value="1">1% (ขนส่ง)</option>
+                      <option value="5">5% (ค่าเช่า)</option>
+                      <option value="0">ไม่หัก</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small">ภาษี (บาท)</label>
+                    <input type="number" name="tax" id="tax" class="form-control bg-light fw-bold text-danger" readonly>
+                  </div>
+                  <div class="col-12">
+                    <input type="text" id="bahtTextDisplay" class="form-control bg-light text-success small" readonly placeholder="ตัวอักษร">
+                  </div>
+                  <input type="hidden" name="total" id="total">
+                  <input type="hidden" name="bahtText" id="bahtText">
+                  <div class="col-12" id="singleRefContainer">
+                    <label class="form-label small text-muted">อ้างอิง / เลขที่บิล (Optional)</label>
+                    <input type="text" name="reference" id="docReference" class="form-control" placeholder="เช่น INV-69001 (ถ้ามี)">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white p-2 rounded border mx-1">
+              <div class="row align-items-center mb-2">
+                <div class="col-md-6 small">ผู้กระทำการแทน: <strong class="text-success" id="signerText">...</strong></div>
+                <div class="col-md-6"><input type="date" name="signDate" id="signDate" class="form-control form-control-sm" required></div>
+                <input type="hidden" name="signer" id="signerHidden">
+              </div>
+              <div class="form-check form-switch ms-1">
+                <input class="form-check-input" type="checkbox" id="stampOption" name="stampOption">
+                <label class="form-check-label small text-secondary" for="stampOption"><i class="fas fa-stamp me-1"></i> ประทับตราอิเล็กทรอนิกส์</label>
+              </div>
+              <div class="form-check form-switch ms-1 mt-2">
+                <input class="form-check-input" type="checkbox" id="zeroStangOption" name="zeroStangOption" onchange="calculateTax()">
+                <label class="form-check-label small text-secondary" for="zeroStangOption"><i class="fas fa-coins me-1"></i> ใช้รูปแบบ "ศูนย์หนึ่งสตางค์" (ทศนิยม .01 - .09)</label>
+              </div>
+              <div class="form-check form-switch ms-1 mt-2">
+                <input class="form-check-input" type="checkbox" id="blankAmountOption" name="blankAmountOption" onchange="toggleBlankAmount()">
+                <label class="form-check-label small text-danger" for="blankAmountOption"><i class="fas fa-file-signature me-1"></i> ออกบิลแบบเว้นว่างยอดเงินใน PDF (กรอกภายหลัง)</label>
+              </div>
+            </div>
+            <div class="alert alert-warning p-2 mt-3 mx-1 mb-0 border-warning bg-opacity-10 fade-in">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="batchModeSwitch" onchange="toggleBatchMode()" style="cursor: pointer;">
+                <label class="form-check-label fw-bold text-dark small ms-2" for="batchModeSwitch" style="cursor: pointer;"><i class="fas fa-layer-group me-1"></i> เปิดโหมดสร้างหลายรายการ (Batch)</label>
+              </div>
+              <div id="batchInputArea" class="mt-2 hidden border-top border-warning pt-2">
+                <label class="form-label small text-muted">ระบุอ้างอิง/เลขบิล (1 บรรทัด = 1 ใบ)</label>
+                <textarea id="batchList" class="form-control form-control-sm bg-white" rows="4" placeholder="ตัวอย่าง:
+INV-6901
+INV-6902"></textarea>
+                <div class="form-text text-danger small" style="font-size: 0.7rem;">* ระบบจะสร้างเอกสารตามจำนวนบรรทัดที่พิมพ์</div>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer bg-white border-top px-3 py-2">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button>
+          <button type="submit" form="taxForm" class="btn btn-success fw-bold px-4" id="saveButton">บันทึก & สร้าง PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="dataModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white">
+          <h5 class="modal-title" id="modalTitle">จัดการข้อมูล</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="modalType">
+          <input type="hidden" id="modalAction">
+          <input type="hidden" id="modalIndex">
+          <div class="mb-3"><label>ชื่อบริษัท/บุคคล</label><input type="text" id="modalName" class="form-control"></div>
+          <div class="mb-3"><label>เลขผู้เสียภาษี</label><input type="text" id="modalId" class="form-control"></div>
+          <div class="mb-3"><label>ที่อยู่</label><textarea id="modalAddress" class="form-control" rows="3"></textarea></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary w-100" onclick="saveSettingsData()">บันทึก</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/numeral.js/2.0.6/numeral.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycby3DKUcsMIizx2hyLsnmso32y6_kF8LobzuK1dTZqfEBlY7dVd5RFbcW3LcTn7koODFnQ/exec";
+
+    let GLOBAL_DATA = {};
+    const LOGOUT_HOURS = 4;
+    const LOGOUT_MS = LOGOUT_HOURS * 60 * 60 * 1000;
+    let activityCheckInterval;
+    let currentSubTab = 'payer';
+    let dataModal;
+    let createModal;
+    let blankFormModal;
+    let currentSort = { key: 'runId', order: 'desc' };
+
+    async function callApi(action, payload = {}) {
+      const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, payload })
+      });
+      if (!response.ok) throw new Error('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้');
+      return await response.json();
+    }
+
+    window.onload = function() {
+      const savedSigner = localStorage.getItem('tax_signer_name');
+      if (savedSigner) {
+        if (isSessionExpired()) {
+          doLogout();
+        } else {
+          enterApp(savedSigner);
+        }
+      }
+      ['mousemove', 'keypress', 'click', 'scroll'].forEach(event => document.addEventListener(event, updateLastActive));
+    };
+
+    function updateLastActive() {
+      if (!document.getElementById('appSection').classList.contains('hidden')) {
+        localStorage.setItem('tax_last_active', Date.now());
       }
     }
 
-    function autoFillDriver(selectObj, index) {
-      const matched = vehicleList.find(v => v[0] === selectObj.value);
-      document.getElementById(`driverInput${index}`).value = (matched && matched[2]) ? matched[2] : "";
-    }
-    
-    function autoFillEditDriver() {
-      const matched = vehicleList.find(v => v[0] === document.getElementById('editPlate').value);
-      if(matched && matched[2]) document.getElementById('editDriver').value = matched[2];
+    function isSessionExpired() {
+      const lastActive = localStorage.getItem('tax_last_active');
+      if (!lastActive) return false;
+      return (Date.now() - parseInt(lastActive)) > LOGOUT_MS;
     }
 
-    function populateDropdown(elementId, items, defaultText) {
-      let html = `<option value="">${defaultText}</option>`; 
-      items.forEach(item => { if(item) html += `<option value="${item}">${item}</option>`; });
-      document.getElementById(elementId).innerHTML = html;
-    }
-    
-    function populateDatalist(elementId, items) {
-      let html = '';
-      items.forEach(item => { if(item) html += `<option value="${item}">`; });
-      document.getElementById(elementId).innerHTML = html;
-    }
-
-    function formatToInputDate(dateStr) {
-      if(!dateStr) return '';
-      if(dateStr.match(/^\d{4}-\d{2}-\d{2}$/)) return dateStr;
-      let parts = dateStr.split(/[-/]/);
-      if(parts.length === 3 && parts[0].length <= 2 && parts[2].length === 4) {
-        return `${parts[2]}-${parts[1].padStart(2,'0')}-${parts[0].padStart(2,'0')}`;
-      }
-      return dateStr;
+    function startSessionCheck() {
+      if (activityCheckInterval) clearInterval(activityCheckInterval);
+      updateLastActive();
+      activityCheckInterval = setInterval(() => {
+        if (isSessionExpired()) {
+          clearInterval(activityCheckInterval);
+          Swal.fire({
+            icon: 'info',
+            title: 'หมดเวลาใช้งาน',
+            text: `ไม่ได้ใช้งานเกิน ${LOGOUT_HOURS} ชั่วโมง ระบบจะออกจากระบบอัตโนมัติ`,
+            confirmButtonText: 'ตกลง',
+            confirmButtonColor: '#198754',
+            allowOutsideClick: false
+          }).then(() => doLogout());
+        }
+      }, 60000);
     }
 
-    function openEditModal(index) {
-      const limit = currentLimit === 'all' ? filteredData.length : currentLimit;
-      const actualIndex = ((currentPage - 1) * limit) + (index % limit);
-      const row = filteredData[actualIndex];
-      
-      document.getElementById('editRowId').value = row[11]; 
-      document.getElementById('displayEditJobNo').innerText = row[0]; 
-      document.getElementById('editJobNo').value = row[0];            
-      document.getElementById('editDate').value = formatToInputDate(row[1]);
-      document.getElementById('editCustomer').value = row[2];
-      document.getElementById('editPickup').value = row[3];
-      document.getElementById('editDropoff').value = row[4];
-      
-      let editQtyVal = row[5] || '';
-      if(editQtyVal.toString().startsWith("'")) editQtyVal = editQtyVal.substring(1);
-      document.getElementById('editQty').value = editQtyVal; 
-      
-      document.getElementById('editType').value = row[6];
-      document.getElementById('editPlate').value = row[7];
-      document.getElementById('editDriver').value = row[8];
-      document.getElementById('editRemark').value = row[9] || '';
-      document.getElementById('editTime').value = row[10] || '';
-      
-      new bootstrap.Modal(document.getElementById('editModal')).show();
+    function handleLoginKey(e) {
+      if (e.key === 'Enter') doLogin();
     }
 
-    async function submitEditForm() {
-      let form = document.getElementById("editForm");
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      
-      const formData = {
-        jobNo: document.getElementById('editJobNo').value,
-        date: document.getElementById('editDate').value,
-        customer: document.getElementById('editCustomer').value,
-        pickup: document.getElementById('editPickup').value,
-        dropoff: document.getElementById('editDropoff').value,
-        qty: document.getElementById('editQty').value, 
-        type: document.getElementById('editType').value,
-        plate: document.getElementById('editPlate').value,
-        driver: document.getElementById('editDriver').value,
-        remark: document.getElementById('editRemark').value,
-        time: document.getElementById('editTime').value
-      };
+    async function doLogin() {
+      const u = document.getElementById('userInput').value;
+      const p = document.getElementById('passInput').value;
+      if (!u || !p) return Swal.fire('แจ้งเตือน', 'กรุณากรอก Username/Password', 'warning');
 
-      let btn = document.getElementById("editSaveBtn");
-      btn.disabled = true; btn.innerText = "กำลังอัปเดต...";
-      Swal.fire({ title: 'กำลังอัปเดตข้อมูล...', allowOutsideClick: false, didOpen: () => { Swal.showLoading() } });
+      const btn = document.getElementById('loginBtn');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>กำลังตรวจสอบ...';
+      btn.style.pointerEvents = 'none';
 
       try {
-        const res = await fetch(GAS_URL, {
-          method: 'POST', redirect: "follow",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: 'editBooking', rowId: document.getElementById('editRowId').value, data: formData })
-        });
-        const result = await res.json();
-        if (result.status === 'Success') {
-          Swal.fire({ title: 'สำเร็จ!', text: 'อัปเดตข้อมูลเรียบร้อย', icon: 'success', confirmButtonText: 'ตกลง' }).then(() => location.reload());
+        const res = await callApi('login', { username: u, password: p });
+        btn.innerHTML = originalText;
+        btn.style.pointerEvents = 'auto';
+        if (res.success) {
+          localStorage.setItem('tax_signer_name', res.signerName);
+          document.getElementById('loginSection').style.opacity = '0';
+          document.getElementById('loginSection').style.transition = 'opacity 0.5s ease';
+          setTimeout(() => {
+            enterApp(res.signerName);
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('loginSection').style.opacity = '1';
+          }, 500);
+        } else {
+          Swal.fire('Error', res.msg || res.error, 'error');
         }
       } catch (err) {
-        Swal.fire('ผิดพลาด', 'อัปเดตไม่สำเร็จ: ' + err.message, 'error');
-        btn.disabled = false; btn.innerText = "อัปเดตข้อมูล";
+        btn.innerHTML = originalText;
+        btn.style.pointerEvents = 'auto';
+        Swal.fire('Error', err.message, 'error');
       }
     }
 
-    async function deleteBooking(rowId) {
-      const result = await Swal.fire({
-        title: 'ยืนยันการลบ?',
-        text: "ข้อมูลคันนี้จะถูกลบออกจากระบบถาวร ไม่สามารถกู้คืนได้!",
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#d33',
-        cancelButtonColor: '#6c757d',
-        confirmButtonText: 'ใช่, ลบเลย!',
-        cancelButtonText: 'ยกเลิก'
+    function doLogout() {
+      localStorage.removeItem('tax_signer_name');
+      localStorage.removeItem('tax_last_active');
+      document.getElementById('appSection').classList.add('hidden');
+      const loginSec = document.getElementById('loginSection');
+      loginSec.classList.remove('hidden');
+      loginSec.style.display = 'flex';
+      loginSec.style.opacity = '0';
+      setTimeout(() => {
+        loginSec.style.transition = 'opacity 0.5s ease';
+        loginSec.style.opacity = '1';
+      }, 50);
+      document.getElementById('passInput').value = '';
+      if (typeof activityCheckInterval !== 'undefined') clearInterval(activityCheckInterval);
+    }
+
+    function enterApp(signerName) {
+      document.getElementById('loginSection').classList.add('hidden');
+      document.getElementById('appSection').classList.remove('hidden');
+      document.getElementById('userInfoDisplay').innerHTML = `<i class="fas fa-user-circle me-1"></i> ${signerName}`;
+      document.getElementById('signerText').innerText = signerName;
+      document.getElementById('signerHidden').value = signerName;
+      dataModal = new bootstrap.Modal(document.getElementById('dataModal'));
+      createModal = new bootstrap.Modal(document.getElementById('createModal'));
+      blankFormModal = new bootstrap.Modal(document.getElementById('blankFormModal'));
+      reloadData();
+      startSessionCheck();
+    }
+
+    function switchMainTab(tab) {
+      document.getElementById('view-dashboard').classList.add('hidden');
+      document.getElementById('view-settings').classList.add('hidden');
+      document.getElementById('nav-dashboard').classList.remove('active');
+      document.getElementById('nav-settings').classList.remove('active');
+      if (tab === 'dashboard') {
+        document.getElementById('view-dashboard').classList.remove('hidden');
+        document.getElementById('nav-dashboard').classList.add('active');
+      } else {
+        document.getElementById('view-settings').classList.remove('hidden');
+        document.getElementById('nav-settings').classList.add('active');
+      }
+    }
+
+    async function reloadData() {
+      document.getElementById('loadingText').innerText = "กำลังโหลดข้อมูล...";
+      document.getElementById('loader').classList.remove('hidden');
+      try {
+        const data = await callApi('getInitialData');
+        if (data.error) {
+          document.getElementById('loader').classList.add('hidden');
+          return Swal.fire('Error', data.error, 'error');
+        }
+        GLOBAL_DATA = data;
+        renderDropdowns();
+        setupFilters();
+        applyDashboardFilters();
+        renderSettingsTable();
+      } catch (err) {
+        Swal.fire('Error', err.message, 'error');
+      } finally {
+        document.getElementById('loader').classList.add('hidden');
+      }
+    }
+
+    function openBlankFormModal() {
+      document.getElementById('blankForm').reset();
+      const signer = document.getElementById('signerHidden').value;
+      document.getElementById('blankSignerDisplay').innerText = `${signer} (แทน)`;
+      document.getElementById('blankPayerBox').classList.add('hidden');
+      document.getElementById('blankPayeeBox').classList.add('hidden');
+      blankFormModal.show();
+    }
+
+    function toggleBlankPayer() {
+      const checked = document.getElementById('blankIncludePayer').checked;
+      const box = document.getElementById('blankPayerBox');
+      if (checked) {
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+        document.getElementById('blankPayerInput').value = "";
+      }
+    }
+
+    function toggleBlankPayee() {
+      const checked = document.getElementById('blankIncludePayee').checked;
+      const box = document.getElementById('blankPayeeBox');
+      if (checked) {
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+        document.getElementById('blankPayeeInput').value = "";
+      }
+    }
+
+    async function submitBlankForm(e) {
+      e.preventDefault();
+      const signer = document.getElementById('signerHidden').value;
+      const includePayer = document.getElementById('blankIncludePayer').checked;
+      const includePayee = document.getElementById('blankIncludePayee').checked;
+      const hasStamp = document.getElementById('blankStampOption').checked;
+
+      let payerName = "", payerId = "", payerAddress = "";
+      if (includePayer) {
+        const val = document.getElementById('blankPayerInput').value.trim();
+        if (!val) return Swal.fire('แจ้งเตือน', 'กรุณาเลือกหรือระบุชื่อผู้หัก (ลูกค้า)', 'warning');
+        const found = GLOBAL_DATA.payerList.find(r => r[0] === val);
+        if (found) {
+          payerName = found[0];
+          payerId = found[1];
+          payerAddress = found[2];
+        } else {
+          payerName = val;
+        }
+      }
+
+      let payeeName = "", payeeId = "", payeeAddress = "";
+      if (includePayee) {
+        const val = document.getElementById('blankPayeeInput').value.trim();
+        if (!val) return Swal.fire('แจ้งเตือน', 'กรุณาเลือกหรือระบุชื่อผู้ถูกหัก (ผู้รับเงิน)', 'warning');
+        const found = GLOBAL_DATA.payeeList.find(r => r[0] === val);
+        if (found) {
+          payeeName = found[0];
+          payeeId = found[1];
+          payeeAddress = found[2];
+        } else {
+          payeeName = val;
+        }
+      }
+
+      blankFormModal.hide();
+      document.getElementById('loadingText').innerText = "กำลังสร้างฟอร์มเปล่า...";
+      document.getElementById('loader').classList.remove('hidden');
+
+      try {
+        const res = await callApi('createBlankForm', {
+          signer,
+          hasStamp,
+          payerName,
+          payerId,
+          payerAddress,
+          payeeName,
+          payeeId,
+          payeeAddress
+        });
+        document.getElementById('loader').classList.add('hidden');
+        if (res.success) {
+          Swal.fire({
+            title: 'สำเร็จ!',
+            text: 'สร้างฟอร์มเปล่าเรียบร้อยแล้ว',
+            icon: 'success',
+            confirmButtonText: 'เปิด PDF',
+            confirmButtonColor: '#198754'
+          }).then(() => window.open(res.url, "_blank"));
+        } else {
+          Swal.fire('Error', res.error, 'error');
+        }
+      } catch (err) {
+        document.getElementById('loader').classList.add('hidden');
+        Swal.fire('Error', err.message, 'error');
+      }
+    }
+
+    function setupFilters() {
+      const yearSet = new Set();
+      const userSet = new Set();
+      GLOBAL_DATA.history.forEach(row => {
+        if (row.dateRaw) yearSet.add(new Date(row.dateRaw).getFullYear());
+        if (row.signer) userSet.add(row.signer);
       });
 
-      if (result.isConfirmed) {
-        Swal.fire({ title: 'กำลังลบข้อมูล...', allowOutsideClick: false, didOpen: () => { Swal.showLoading() } });
-        try {
-          const res = await fetch(GAS_URL, {
-            method: 'POST', redirect: "follow",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ action: 'deleteBooking', rowId: rowId })
-          });
-          const data = await res.json();
-          if (data.status === 'Success') {
-            Swal.fire({ title: 'ลบสำเร็จ!', icon: 'success', confirmButtonText: 'ตกลง' }).then(() => location.reload());
-          }
-        } catch (err) { Swal.fire('ผิดพลาด', 'ลบไม่สำเร็จ: ' + err.message, 'error'); }
+      const yearSelect = document.getElementById('filterYear');
+      yearSelect.innerHTML = '<option value="all">ทุกปี</option>';
+      Array.from(yearSet).sort((a, b) => b - a).forEach(y => yearSelect.add(new Option(y + 543, y)));
+
+      const userSelect = document.getElementById('filterUser');
+      userSelect.innerHTML = '<option value="all">ผู้ทำรายการ (ทั้งหมด)</option>';
+      Array.from(userSet).sort().forEach(u => userSelect.add(new Option(u, u)));
+    }
+
+    function applyDashboardFilters() {
+      const fYear = document.getElementById('filterYear').value;
+      const fMonth = document.getElementById('filterMonth').value;
+      const fUser = document.getElementById('filterUser').value;
+      const searchInput = document.getElementById('searchRunId').value.trim().toLowerCase();
+      const fSize = document.getElementById('pageSize').value;
+
+      let filtered = GLOBAL_DATA.history.filter(row => {
+        const d = new Date(row.dateRaw);
+        const matchYear = (fYear === 'all') || (d.getFullYear() == fYear);
+        const matchMonth = (fMonth === 'all') || (d.getMonth() == fMonth);
+        const matchUser = (fUser === 'all') || (row.signer === fUser);
+        const matchSearch = (searchInput === "") ||
+          row.runId.toString().toLowerCase().includes(searchInput) ||
+          row.payer.toLowerCase().includes(searchInput) ||
+          row.payee.toLowerCase().includes(searchInput);
+        return matchYear && matchMonth && matchUser && matchSearch;
+      });
+
+      filtered.sort((a, b) => {
+        let valA = a[currentSort.key];
+        let valB = b[currentSort.key];
+        if (typeof valA === 'string') valA = valA.toLowerCase();
+        if (typeof valB === 'string') valB = valB.toLowerCase();
+        let comparison = 0;
+        if (typeof valA === 'number' && typeof valB === 'number') {
+          comparison = valA - valB;
+        } else {
+          comparison = String(valA).localeCompare(String(valB), 'th');
+        }
+        return currentSort.order === 'asc' ? comparison : -comparison;
+      });
+
+      let totalTax = 0, totalNet = 0, count = 0;
+      filtered.forEach(item => {
+        if (item.status !== 'CANCELLED') {
+          totalTax += parseFloat(String(item.tax).replace(/,/g, '')) || 0;
+          totalNet += parseFloat(String(item.total).replace(/,/g, '')) || 0;
+          count++;
+        }
+      });
+
+      document.getElementById('sumTaxDisplay').innerText = numeral(totalTax).format('0,0.00');
+      document.getElementById('sumTotalDisplay').innerText = numeral(totalNet).format('0,0.00');
+      document.getElementById('sumCountDisplay').innerText = numeral(count).format('0,0');
+
+      const totalItems = filtered.length;
+      let displayList = fSize !== 'all' ? filtered.slice(0, parseInt(fSize)) : filtered;
+
+      document.getElementById('pageInfo').innerText = `แสดง 1-${displayList.length} จากทั้งหมด ${totalItems} รายการ`;
+      const tbody = document.getElementById('historyTableBody');
+      tbody.innerHTML = "";
+      if (displayList.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='9' class='text-center py-5 text-muted'>ไม่พบข้อมูลตามเงื่อนไข</td></tr>";
+        return;
+      }
+
+      displayList.forEach(row => {
+        const isCancelled = row.status === "CANCELLED";
+        const rowClass = isCancelled ? "status-cancelled" : "";
+        let statusHtml = "";
+        let editButton = "";
+
+        if (isCancelled) {
+          statusHtml = `<span class="badge bg-danger me-1">ยกเลิก</span><button class="btn btn-action btn-outline-secondary" onclick="toggleStatus('${row.runId}', 'ACTIVE')">คืนค่า</button>`;
+        } else {
+          statusHtml = `<span class="badge bg-success me-1">ปกติ</span><button class="btn btn-action btn-outline-danger" onclick="toggleStatus('${row.runId}', 'CANCELLED')">ยกเลิก</button>`;
+          editButton = `<button class="btn btn-action btn-warning text-dark me-1" onclick="openEditDoc('${row.runId}')" title="แก้ไข"><i class="fas fa-edit"></i></button>`;
+        }
+        const linkHtml = row.link ? `<a href="${row.link}" target="_blank" class="btn btn-sm btn-primary py-0"><i class="fas fa-file-pdf"></i> PDF</a>` : "-";
+
+        tbody.innerHTML += `
+          <tr class="${rowClass}">
+            <td class="fw-bold text-success">${row.runId}</td>
+            <td>${row.date}</td>
+            <td class="text-start text-truncate" style="max-width: 200px;" title="${row.payer}">${row.payer}</td>
+            <td class="text-start text-truncate" style="max-width: 200px;" title="${row.payee}">${row.payee}</td>
+            <td class="text-end fw-bold">${numeral(row.total).format('0,0.00')}</td>
+            <td class="text-end text-danger">${numeral(row.tax).format('0,0.00')}</td>
+            <td class="small text-muted">${row.signer || '-'}</td>
+            <td class="text-center">${editButton}${statusHtml}</td>
+            <td class="text-center">${linkHtml}</td>
+          </tr>`;
+      });
+      updateSortIcons();
+    }
+
+    function updateSortIcons() {
+      document.querySelectorAll('.sort-icon').forEach(icon => {
+        icon.className = 'fas fa-sort sort-icon';
+        icon.parentElement.classList.remove('th-sort-active');
+      });
+      const activeIcon = document.getElementById('sort-' + currentSort.key);
+      if (activeIcon) {
+        activeIcon.className = currentSort.order === 'asc' ? 'fas fa-sort-up sort-icon' : 'fas fa-sort-down sort-icon';
+        activeIcon.parentElement.classList.add('th-sort-active');
       }
     }
 
-    async function submitForm() {
-      let form = document.getElementById("bookingForm");
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      
-      let vehiclesData = [];
-      const vTypes = document.querySelectorAll('.v-type');
-      const vPlates = document.querySelectorAll('.v-plate');
-      const vDrivers = document.querySelectorAll('.v-driver');
-      
-      for(let i = 0; i < vTypes.length; i++) {
-        vehiclesData.push({ type: vTypes[i].value, plate: vPlates[i].value, driver: vDrivers[i].value });
+    function sortData(key) {
+      if (currentSort.key === key) {
+        currentSort.order = currentSort.order === 'asc' ? 'desc' : 'asc';
+      } else {
+        currentSort.key = key;
+        currentSort.order = 'asc';
       }
-
-      const formData = {
-        date: form.date.value,
-        time: form.time.value,
-        customer: form.customer.value,
-        pickup: form.pickup.value,
-        dropoff: form.dropoff.value,
-        remark: form.remark.value,
-        vehicles: vehiclesData 
-      };
-
-      let btn = document.getElementById("saveBtn");
-      btn.disabled = true; btn.innerText = "กำลังบันทึก...";
-      Swal.fire({ title: 'กำลังสร้าง Booking...', allowOutsideClick: false, didOpen: () => { Swal.showLoading() } });
-
-      try {
-        const res = await fetch(GAS_URL, {
-          method: 'POST', redirect: "follow",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: 'saveBooking', data: formData })
-        });
-        const result = await res.json();
-        if (result.status === 'Success') {
-          Swal.fire({ title: 'สำเร็จ!', text: 'บันทึกข้อมูลเรียบร้อย', icon: 'success', confirmButtonText: 'ตกลง' }).then(() => location.reload());
-        }
-      } catch (err) {
-        Swal.fire('ผิดพลาด', 'บันทึกไม่สำเร็จ: ' + err.message, 'error');
-        btn.disabled = false; btn.innerText = "บันทึกข้อมูล";
-      }
+      updateSortIcons();
+      applyDashboardFilters();
     }
 
-    // --- ฟังก์ชันกดส่ง LINE (อัปเกรดหน้าตาใหม่) ---
-    async function triggerLineManual() {
-      Swal.fire({ title: 'กำลังตรวจสอบโควต้า...', allowOutsideClick: false, didOpen: () => { Swal.showLoading() } });
-      
-      try {
-        // แอบเช็คโควต้าก่อน
-        const resCheck = await fetch(GAS_URL, {
-          method: 'POST', redirect: "follow",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: 'checkLineQuota' })
+    function toggleStatus(runId, newStatus) {
+      const user = document.getElementById('signerHidden').value;
+      if (newStatus === 'CANCELLED') {
+        Swal.fire({
+          title: 'ยืนยันการยกเลิก?',
+          text: `เอกสารเลขที่: ${runId}`,
+          icon: 'warning',
+          input: 'text',
+          inputLabel: 'ระบุสาเหตุการยกเลิก (จำเป็น)',
+          showCancelButton: true,
+          confirmButtonText: 'ยืนยันยกเลิก',
+          cancelButtonText: 'ปิด',
+          confirmButtonColor: '#dc3545',
+          inputValidator: (value) => { if (!value) return 'กรุณาระบุสาเหตุ!'; }
+        }).then((result) => {
+          if (result.isConfirmed) sendUpdateStatus(runId, newStatus, result.value, user);
         });
-        const dataCheck = await resCheck.json();
-        
-        if (dataCheck.remaining <= 0) {
-          Swal.fire('โควต้าหมดแล้ว', 'วันนี้คุณกดส่งแจ้งเตือนครบ 6 ครั้งแล้วครับ ❌\n(กรุณารอวันพรุ่งนี้ระบบจะรีเซ็ตใหม่)', 'warning');
-          return;
-        }
-
-        // เด้งถามยืนยันแบบสวยๆ
-        const result = await Swal.fire({
-          title: 'ยืนยันส่งข้อมูลเข้า LINE?',
-          html: `ระบบจะรวบรวมคิวงานของวันพรุ่งนี้ ส่งเข้าแชท LINE ทันที<br><br><span class="badge bg-info text-dark" style="font-size:14px; padding:8px 12px;">โควต้าการกดวันนี้: เหลือ ${dataCheck.remaining} ครั้ง</span>`,
+      } else {
+        Swal.fire({
+          title: 'ยืนยันการคืนค่าสถานะ?',
+          text: `เอกสารเลขที่: ${runId} จะกลับมาใช้งานได้ปกติ`,
           icon: 'question',
           showCancelButton: true,
-          confirmButtonColor: '#10b981',
-          cancelButtonColor: '#6c757d',
-          confirmButtonText: '<i class="fas fa-paper-plane"></i> ใช่, ส่งเลย!',
-          cancelButtonText: 'ยกเลิก'
+          confirmButtonText: 'ยืนยัน',
+          cancelButtonText: 'ปิด',
+          confirmButtonColor: '#198754'
+        }).then((result) => {
+          if (result.isConfirmed) sendUpdateStatus(runId, newStatus, "", user);
         });
+      }
+    }
 
-        if (result.isConfirmed) {
-          Swal.fire({ title: 'กำลังส่งข้อมูล...', allowOutsideClick: false, didOpen: () => { Swal.showLoading() } });
-          
-          const res = await fetch(GAS_URL, {
-            method: 'POST', redirect: "follow",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ action: 'sendLineManual' })
-          });
-          const data = await res.json();
-          
-          if (data.status === 'Success') {
-            Swal.fire('สำเร็จ!', data.message, 'success');
-          } else {
-            Swal.fire('แจ้งเตือน', data.error, 'warning');
-          }
+    async function sendUpdateStatus(runId, newStatus, reason, user) {
+      document.getElementById('loadingText').innerText = "กำลังอัปเดตสถานะ...";
+      document.getElementById('loader').classList.remove('hidden');
+      try {
+        const res = await callApi('updateDocStatus', { runId, newStatus, reason, user });
+        if (res.success) {
+          await reloadData();
+          Swal.fire({ icon: 'success', title: 'บันทึกเรียบร้อย', showConfirmButton: false, timer: 1500 });
+        } else {
+          document.getElementById('loader').classList.add('hidden');
+          Swal.fire('Error', res.error, 'error');
         }
       } catch (err) {
-        Swal.fire('ผิดพลาด', 'ไม่สามารถเชื่อมต่อระบบได้: ' + err.message, 'error');
+        document.getElementById('loader').classList.add('hidden');
+        Swal.fire('Error', err.message, 'error');
       }
+    }
+
+    function openCreateModal() {
+      document.getElementById('taxForm').reset();
+      document.getElementById('formMode').value = "create";
+      document.getElementById('editRunId').value = "";
+      document.getElementById('createModalTitle').innerHTML = '<i class="fas fa-file-invoice me-2"></i>สร้างใบหัก ณ ที่จ่าย';
+      document.getElementById('saveButton').innerText = "บันทึก & สร้าง PDF";
+      document.getElementById('incomeDate').valueAsDate = new Date();
+      document.getElementById('signDate').valueAsDate = new Date();
+
+      document.getElementById('batchModeSwitch').checked = false;
+      document.getElementById('blankAmountOption').checked = false;
+      document.getElementById('zeroStangOption').checked = false;
+      toggleBatchMode();
+      toggleBlankAmount();
+
+      createModal.show();
+    }
+
+    async function openEditDoc(runId) {
+      document.getElementById('loadingText').innerText = "กำลังโหลดข้อมูลเอกสาร...";
+      document.getElementById('loader').classList.remove('hidden');
+      try {
+        const res = await callApi('getDocDetail', { runId });
+        document.getElementById('loader').classList.add('hidden');
+        if (res.success) {
+          const d = res.data;
+          document.getElementById('formMode').value = "edit";
+          document.getElementById('editRunId').value = d.runId;
+          document.getElementById('payerInput').value = d.payerName;
+          document.getElementById('payerName').value = d.payerName;
+          document.getElementById('payerId').value = d.payerId;
+          document.getElementById('payerAddress').value = d.payerAddress;
+          document.getElementById('incomeDate').value = d.incomeDate;
+          document.getElementById('payeeInput').value = d.payeeName;
+          document.getElementById('payeeName').value = d.payeeName;
+          document.getElementById('payeeId').value = d.payeeId;
+          document.getElementById('payeeAddress').value = d.payeeAddress;
+          document.getElementById('showPayeeId').value = d.payeeId;
+          document.getElementById('showPayeeAddr').value = d.payeeAddress;
+          document.getElementById('amount').value = d.amount;
+          document.getElementById('tax').value = d.tax;
+          document.getElementById('total').value = d.total;
+
+          const txt = ArabicNumberToText(d.tax);
+          document.getElementById('bahtTextDisplay').value = txt;
+          document.getElementById('bahtText').value = txt;
+
+          document.getElementById('signDate').value = d.signDate;
+          document.getElementById('docReference').value = d.reference || '';
+
+          let rate = Math.round((d.tax / d.amount) * 100);
+          if ([0, 1, 3, 5].includes(rate)) document.getElementById('taxRate').value = rate;
+          document.getElementById('createModalTitle').innerHTML = `<i class="fas fa-edit me-2"></i>แก้ไขเอกสาร ${d.runId}`;
+          document.getElementById('saveButton').innerText = "บันทึกแก้ไข & ทำ PDF ใหม่";
+
+          document.getElementById('batchModeSwitch').checked = false;
+          document.getElementById('blankAmountOption').checked = false;
+          document.getElementById('zeroStangOption').checked = false;
+
+          toggleBatchMode();
+          toggleBlankAmount();
+          document.querySelector('.alert-warning').classList.add('hidden');
+
+          createModal.show();
+
+          document.getElementById('createModal').addEventListener('hidden.bs.modal', function() {
+            document.querySelector('.alert-warning').classList.remove('hidden');
+          }, { once: true });
+        } else {
+          Swal.fire('Error', res.error, 'error');
+        }
+      } catch (err) {
+        document.getElementById('loader').classList.add('hidden');
+        Swal.fire('Error', err.message, 'error');
+      }
+    }
+
+    function renderDropdowns() {
+      const render = (id, list) => {
+        const dl = document.getElementById(id);
+        dl.innerHTML = '';
+        list.forEach(r => {
+          let opt = document.createElement('option');
+          opt.value = r[0];
+          dl.appendChild(opt);
+        });
+      };
+      render('payerListOptions', GLOBAL_DATA.payerList);
+      render('payeeListOptions', GLOBAL_DATA.payeeList);
+    }
+
+    function updatePayerDetails() {
+      const val = document.getElementById('payerInput').value;
+      const d = GLOBAL_DATA.payerList.find(r => r[0] === val);
+      if (d) {
+        document.getElementById('payerName').value = d[0];
+        document.getElementById('payerId').value = d[1];
+        document.getElementById('payerAddress').value = d[2];
+      } else {
+        document.getElementById('payerName').value = val;
+        document.getElementById('payerId').value = "";
+        document.getElementById('payerAddress').value = "";
+      }
+    }
+
+    function updatePayeeDetails() {
+      const val = document.getElementById('payeeInput').value;
+      const d = GLOBAL_DATA.payeeList.find(r => r[0] === val);
+      if (d) {
+        document.getElementById('payeeName').value = d[0];
+        document.getElementById('payeeId').value = d[1];
+        document.getElementById('payeeAddress').value = d[2];
+        document.getElementById('showPayeeId').value = d[1];
+        document.getElementById('showPayeeAddr').value = d[2];
+      } else {
+        document.getElementById('payeeName').value = val;
+        document.getElementById('payeeId').value = "";
+        document.getElementById('payeeAddress').value = "";
+        document.getElementById('showPayeeId').value = "";
+        document.getElementById('showPayeeAddr').value = "";
+      }
+    }
+
+    function toggleBlankAmount() {
+      const isBlank = document.getElementById('blankAmountOption').checked;
+      document.getElementById('amount').disabled = isBlank;
+      document.getElementById('taxRate').disabled = isBlank;
+    }
+
+    function calculateTax() {
+      const amt = parseFloat(document.getElementById('amount').value) || 0;
+      const rate = parseFloat(document.getElementById('taxRate').value) || 0;
+      let tax = Math.round((amt * (rate / 100)) * 100) / 100;
+      document.getElementById('tax').value = tax.toFixed(2);
+      let total = Math.round((amt - tax) * 100) / 100;
+      document.getElementById('total').value = total.toFixed(2);
+
+      const useZeroStang = document.getElementById('zeroStangOption') && document.getElementById('zeroStangOption').checked;
+      const txt = ArabicNumberToText(tax, useZeroStang);
+
+      document.getElementById('bahtText').value = txt;
+      document.getElementById('bahtTextDisplay').value = txt;
+    }
+
+    function toggleBatchMode() {
+      const isBatch = document.getElementById('batchModeSwitch').checked;
+      const batchArea = document.getElementById('batchInputArea');
+      const saveBtn = document.getElementById('saveButton');
+      const singleRef = document.getElementById('singleRefContainer');
+
+      if (isBatch) {
+        batchArea.classList.remove('hidden');
+        singleRef.classList.add('hidden');
+        saveBtn.classList.remove('btn-success');
+        saveBtn.classList.add('btn-warning');
+        saveBtn.innerHTML = '<i class="fas fa-layer-group me-2"></i> สร้างหลายรายการทันที';
+      } else {
+        batchArea.classList.add('hidden');
+        singleRef.classList.remove('hidden');
+        saveBtn.classList.remove('btn-warning');
+        saveBtn.classList.add('btn-success');
+        saveBtn.innerText = "บันทึก & สร้าง PDF";
+      }
+    }
+
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      const batchSwitch = document.getElementById('batchModeSwitch');
+      const isBatch = batchSwitch && batchSwitch.checked;
+      const f = document.getElementById('taxForm');
+
+      if (isBatch) {
+        const lines = document.getElementById('batchList').value.split('\n').filter(line => line.trim() !== '');
+        if (lines.length === 0) return Swal.fire('Warning', 'กรุณาระบุเลขที่บิลอย่างน้อย 1 รายการ', 'warning');
+        if (lines.length > 20) return Swal.fire('Warning', 'ทำรายการได้สูงสุด 20 รายการต่อครั้ง', 'warning');
+
+        const formData = {
+          incomeDate: f.incomeDate.value,
+          payerName: f.payerName.value, payerId: f.payerId.value, payerAddress: f.payerAddress.value,
+          payeeName: f.payeeName.value, payeeId: f.payeeId.value, payeeAddress: f.payeeAddress.value,
+          amount: f.amount.value, tax: f.tax.value, total: f.total.value, bahtText: f.bahtText.value,
+          signer: document.getElementById('signerHidden').value, signDate: f.signDate.value,
+          stampOption: document.getElementById('stampOption').checked ? "on" : "off",
+          blankAmountOption: document.getElementById('blankAmountOption').checked ? "on" : "off"
+        };
+
+        document.getElementById('loadingText').innerText = `กำลังสร้างเอกสาร ${lines.length} รายการ...`;
+        document.getElementById('loader').classList.remove('hidden');
+        createModal.hide();
+
+        try {
+          const res = await callApi('processBatchForm', { baseData: formData, refList: lines });
+          document.getElementById('loader').classList.add('hidden');
+          if (res.success) {
+            Swal.fire({ title: 'เสร็จสิ้น!', html: `สร้างเรียบร้อย <b>${res.count}</b> รายการ<br><small>สามารถดูไฟล์ได้ในแท็บประวัติ</small>`, icon: 'success' });
+            f.reset();
+            toggleBatchMode();
+            reloadData();
+          } else {
+            Swal.fire('Error', res.error, 'error');
+          }
+        } catch (err) {
+          document.getElementById('loader').classList.add('hidden');
+          Swal.fire('Error', err.message, 'error');
+        }
+      } else {
+        const mode = document.getElementById('formMode').value;
+        const formData = {
+          editRunId: f.editRunId.value, incomeDate: f.incomeDate.value,
+          payerName: f.payerName.value, payerId: f.payerId.value, payerAddress: f.payerAddress.value,
+          payeeName: f.payeeName.value, payeeId: f.payeeId.value, payeeAddress: f.payeeAddress.value,
+          amount: f.amount.value, tax: f.tax.value, total: f.total.value, bahtText: f.bahtText.value,
+          signer: document.getElementById('signerHidden').value, signDate: f.signDate.value,
+          reference: document.getElementById('docReference').value,
+          stampOption: document.getElementById('stampOption').checked ? "on" : "off",
+          blankAmountOption: document.getElementById('blankAmountOption').checked ? "on" : "off"
+        };
+
+        document.getElementById('loadingText').innerText = mode === 'edit' ? "กำลังบันทึกแก้ไขและสร้าง PDF ใหม่..." : "กำลังสร้าง PDF...";
+        document.getElementById('loader').classList.remove('hidden');
+        createModal.hide();
+
+        try {
+          const action = mode === 'edit' ? 'updateForm' : 'processForm';
+          const res = await callApi(action, { formObject: formData });
+          document.getElementById('loader').classList.add('hidden');
+          if (res.success) {
+            Swal.fire({
+              title: 'สำเร็จ!',
+              text: 'เลขที่: ' + res.docNo,
+              icon: 'success',
+              confirmButtonText: 'เปิด PDF',
+              confirmButtonColor: '#198754'
+            }).then(() => window.open(res.url, "_blank"));
+            f.reset();
+            reloadData();
+          } else {
+            Swal.fire('Error', res.error, 'error');
+          }
+        } catch (err) {
+          document.getElementById('loader').classList.add('hidden');
+          Swal.fire('Error', err.message, 'error');
+        }
+      }
+    }
+
+    function switchSubTab(event, tab) {
+      event.preventDefault();
+      currentSubTab = tab;
+      document.querySelectorAll('#settingTabs button').forEach(el => {
+        el.classList.remove('active', 'btn-outline-success', 'fw-bold');
+        el.classList.add('btn-outline-secondary');
+      });
+      event.target.classList.add('active', 'btn-outline-success', 'fw-bold');
+      event.target.classList.remove('btn-outline-secondary');
+      renderSettingsTable();
+    }
+
+    function renderSettingsTable() {
+      const list = currentSubTab === 'payer' ? GLOBAL_DATA.payerList : GLOBAL_DATA.payeeList;
+      const tbody = document.getElementById('settingsTableBody');
+      tbody.innerHTML = list.map((r, i) => `
+        <tr>
+          <td class="text-start">${r[0]}</td>
+          <td class="text-center">${r[1]}</td>
+          <td class="text-start small text-truncate" style="max-width: 300px;" title="${r[2]}">${r[2] || '-'}</td>
+          <td class="text-center">
+            <button class="btn btn-sm text-warning btn-action" onclick="openModalData('edit', ${i})"><i class="fas fa-edit"></i></button>
+            <button class="btn btn-sm text-danger btn-action" onclick="deleteData('${currentSubTab}', ${i})"><i class="fas fa-trash"></i></button>
+          </td>
+        </tr>`).join('');
+    }
+
+    function filterSettingsTable() {
+      const keyword = document.getElementById('settingSearch').value.toLowerCase();
+      const rows = document.getElementById('settingsTableBody').getElementsByTagName('tr');
+      for (let row of rows) {
+        row.style.display = row.innerText.toLowerCase().includes(keyword) ? '' : 'none';
+      }
+    }
+
+    function openModalData(action, index = null) {
+      document.getElementById('modalType').value = currentSubTab;
+      document.getElementById('modalAction').value = action;
+      document.getElementById('modalIndex').value = index;
+      document.getElementById('modalTitle').innerText = (action === 'add' ? 'เพิ่ม' : 'แก้ไข') + (currentSubTab === 'payer' ? 'ลูกค้า' : 'ผู้รับเงิน');
+
+      if (action === 'edit' && index !== null) {
+        const list = currentSubTab === 'payer' ? GLOBAL_DATA.payerList : GLOBAL_DATA.payeeList;
+        document.getElementById('modalName').value = list[index][0];
+        document.getElementById('modalId').value = list[index][1];
+        document.getElementById('modalAddress').value = list[index][2];
+      } else {
+        document.getElementById('modalName').value = '';
+        document.getElementById('modalId').value = '';
+        document.getElementById('modalAddress').value = '';
+      }
+      dataModal.show();
+    }
+
+    async function saveSettingsData() {
+      const d = {
+        name: document.getElementById('modalName').value,
+        id: document.getElementById('modalId').value,
+        address: document.getElementById('modalAddress').value
+      };
+      if (!d.name) return Swal.fire('Warning', 'กรุณากรอกชื่อ', 'warning');
+      document.getElementById('loadingText').innerText = "กำลังบันทึกข้อมูล...";
+      document.getElementById('loader').classList.remove('hidden');
+      dataModal.hide();
+      try {
+        const res = await callApi('manageData', {
+          actionType: document.getElementById('modalAction').value,
+          type: document.getElementById('modalType').value,
+          data: d,
+          index: document.getElementById('modalIndex').value,
+          user: document.getElementById('signerHidden').value
+        });
+        if (res.success) {
+          await reloadData();
+          Swal.fire('Saved', '', 'success');
+        } else {
+          document.getElementById('loader').classList.add('hidden');
+          Swal.fire('Error', res.error, 'error');
+        }
+      } catch (err) {
+        document.getElementById('loader').classList.add('hidden');
+        Swal.fire('Error', err.message, 'error');
+      }
+    }
+
+    function deleteData(type, index) {
+      Swal.fire({ title: 'ยืนยันลบ?', icon: 'warning', showCancelButton: true }).then(async (r) => {
+        if (r.isConfirmed) {
+          document.getElementById('loadingText').innerText = "กำลังลบข้อมูล...";
+          document.getElementById('loader').classList.remove('hidden');
+          try {
+            const res = await callApi('manageData', {
+              actionType: 'delete',
+              type: type,
+              data: {},
+              index: index,
+              user: document.getElementById('signerHidden').value
+            });
+            if (res.success) {
+              await reloadData();
+            } else {
+              document.getElementById('loader').classList.add('hidden');
+              Swal.fire('Error', res.error, 'error');
+            }
+          } catch (err) {
+            document.getElementById('loader').classList.add('hidden');
+            Swal.fire('Error', err.message, 'error');
+          }
+        }
+      });
+    }
+
+    function ArabicNumberToText(Number, useZeroStang = false) {
+      Number = CheckNumber(Number);
+      if (isNaN(Number)) return "ข้อมูลนำเข้าไม่ถูกต้อง";
+      if ((Number - 0) > 9999999.9999) return "ข้อมูลนำเข้าเกินขอบเขต";
+
+      let NumberArray = ["ศูนย์", "หนึ่ง", "สอง", "สาม", "สี่", "ห้า", "หก", "เจ็ด", "แปด", "เก้า", "สิบ"];
+      let DigitArray = ["", "สิบ", "ร้อย", "พัน", "หมื่น", "แสน", "ล้าน"];
+      let BahtText = "";
+
+      let parts = Number.toString().split(".");
+      let intPart = parts[0];
+      let decPart = parts.length > 1 ? parts[1].substring(0, 2) : "00";
+      if (decPart.length === 1) decPart += "0";
+
+      let intLen = intPart.length;
+      for (let i = 0; i < intLen; i++) {
+        let tmp = parseInt(intPart.substring(i, i + 1));
+        if (tmp !== 0) {
+          if ((i === (intLen - 1)) && (tmp === 1) && (intLen > 1)) BahtText += "เอ็ด";
+          else if ((i === (intLen - 1)) && (tmp === 1)) BahtText += "หนึ่ง";
+          else if ((i === (intLen - 2)) && (tmp === 2)) BahtText += "ยี่";
+          else if ((i === (intLen - 2)) && (tmp === 1)) BahtText += "";
+          else BahtText += NumberArray[tmp];
+          BahtText += DigitArray[intLen - i - 1];
+        }
+      }
+      BahtText += "บาท";
+
+      if (decPart === "00") {
+        BahtText += "ถ้วน";
+      } else {
+        let decLen = decPart.length;
+        for (let i = 0; i < decLen; i++) {
+          let tmp = parseInt(decPart.substring(i, i + 1));
+          if (tmp !== 0) {
+            if ((i === (decLen - 1)) && (tmp === 1) && (decPart.substring(0, 1) !== "0")) BahtText += "เอ็ด";
+            else if ((i === (decLen - 1)) && (tmp === 1)) BahtText += "หนึ่ง";
+            else if ((i === (decLen - 2)) && (tmp === 2)) BahtText += "ยี่";
+            else if ((i === (decLen - 2)) && (tmp === 1)) BahtText += "";
+            else BahtText += NumberArray[tmp];
+            BahtText += DigitArray[decLen - i - 1];
+          } else if (useZeroStang && i === 0 && parseInt(decPart) > 0) {
+            BahtText += "ศูนย์";
+          }
+        }
+        BahtText += "สตางค์";
+      }
+      return BahtText;
+    }
+
+    function CheckNumber(Number) {
+      Number = Number.toString().replace(/ |,|บาท|฿/gi, '');
+      if (!isNaN(parseFloat(Number))) return parseFloat(Number).toFixed(2);
+      return Number;
     }
   </script>
 </body>
