@@ -277,7 +277,7 @@
   </div>
 
   <div class="modal fade" id="blankFormModal" tabindex="-1" data-bs-backdrop="static">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
       <div class="modal-content">
         <div class="modal-header bg-success text-white">
           <h5 class="modal-title"><i class="fas fa-file-alt me-2"></i>สร้างฟอร์ม 50 ทวิ เปล่า</h5>
@@ -286,49 +286,78 @@
         <div class="modal-body bg-light">
           <form id="blankForm" onsubmit="submitBlankForm(event)">
             <div class="card mb-3 shadow-sm border-0">
-              <div class="card-body py-2">
-                <div class="small text-muted">ผู้กระทำการแทน (ใส่ให้อัตโนมัติ)</div>
-                <div class="fw-bold text-success" id="blankSignerDisplay">...</div>
-              </div>
-            </div>
-
-            <div class="card mb-3 shadow-sm border-0">
-              <div class="card-body">
-                <div class="form-check form-switch">
-                  <input class="form-check-input" type="checkbox" id="blankIncludePayer" onchange="toggleBlankPayer()">
-                  <label class="form-check-label fw-bold text-dark" for="blankIncludePayer">ใส่ข้อมูลผู้หัก (ลูกค้า)</label>
+              <div class="card-body py-2 d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="small text-muted">ผู้กระทำการแทน (ใส่ให้อัตโนมัติ)</div>
+                  <div class="fw-bold text-success" id="blankSignerDisplay">...</div>
                 </div>
-                <div id="blankPayerBox" class="mt-2 hidden fade-in">
-                  <input class="form-control form-control-sm" list="payerListOptions" id="blankPayerInput" placeholder="พิมพ์หรือเลือกชื่อลูกค้า...">
-                </div>
-              </div>
-            </div>
-
-            <div class="card mb-3 shadow-sm border-0">
-              <div class="card-body">
-                <div class="form-check form-switch">
-                  <input class="form-check-input" type="checkbox" id="blankIncludePayee" onchange="toggleBlankPayee()">
-                  <label class="form-check-label fw-bold text-dark" for="blankIncludePayee">ใส่ข้อมูลผู้ถูกหัก (ผู้รับเงิน)</label>
-                </div>
-                <div id="blankPayeeBox" class="mt-2 hidden fade-in">
-                  <input class="form-control form-control-sm" list="payeeListOptions" id="blankPayeeInput" placeholder="พิมพ์หรือเลือกชื่อผู้รับเงิน...">
-                </div>
-              </div>
-            </div>
-
-            <div class="card shadow-sm border-0">
-              <div class="card-body py-2">
-                <div class="form-check form-switch">
+                <div class="form-check form-switch mb-0">
                   <input class="form-check-input" type="checkbox" id="blankStampOption">
                   <label class="form-check-label small text-secondary" for="blankStampOption"><i class="fas fa-stamp me-1"></i> ประทับตราอิเล็กทรอนิกส์</label>
                 </div>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <div class="card h-100 shadow-sm border-0">
+                  <div class="card-body">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" id="blankIncludePayer" onchange="toggleBlankPayer()">
+                      <label class="form-check-label fw-bold text-dark" for="blankIncludePayer">ใส่ข้อมูลผู้หัก (ลูกค้า)</label>
+                    </div>
+                    <div id="blankPayerBox" class="mt-2 hidden fade-in">
+                      <input class="form-control form-control-sm" list="payerListOptions" id="blankPayerInput" placeholder="พิมพ์หรือเลือกชื่อลูกค้า...">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card h-100 shadow-sm border-0">
+                  <div class="card-body">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" id="blankIncludePayee" onchange="toggleBlankPayee()">
+                      <label class="form-check-label fw-bold text-dark" for="blankIncludePayee">ใส่ข้อมูลผู้ถูกหัก (ผู้รับเงิน)</label>
+                    </div>
+                    <div id="blankPayeeBox" class="mt-2 hidden fade-in">
+                      <input class="form-control form-control-sm" list="payeeListOptions" id="blankPayeeInput" placeholder="พิมพ์หรือเลือกชื่อผู้รับเงิน...">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end mb-3">
+              <button type="button" class="btn btn-sm btn-outline-primary fw-bold px-3" onclick="addToBlankQueue()">
+                <i class="fas fa-plus-circle me-1"></i> เพิ่มลงรายการ (ทำหลายใบ)
+              </button>
+            </div>
+
+            <div id="blankQueueSection" class="card shadow-sm border-0 hidden fade-in">
+              <div class="card-header bg-white py-2 d-flex justify-content-between align-items-center">
+                <span class="fw-bold small text-success"><i class="fas fa-layer-group me-1"></i> รายการที่จะสร้าง (<span id="blankQueueCount">0</span> ใบ)</span>
+                <button type="button" class="btn btn-link btn-sm text-danger text-decoration-none p-0" onclick="clearBlankQueue()">ล้างทั้งหมด</button>
+              </div>
+              <div class="table-responsive" style="max-height: 220px;">
+                <table class="table table-sm table-hover align-middle mb-0 small">
+                  <thead class="table-light">
+                    <tr>
+                      <th class="text-center" width="8%">#</th>
+                      <th width="38%">ผู้หัก (ลูกค้า)</th>
+                      <th width="38%">ผู้ถูกหัก (ผู้รับเงิน)</th>
+                      <th class="text-center" width="10%">ตราประทับ</th>
+                      <th class="text-center" width="6%">ลบ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="blankQueueBody"></tbody>
+                </table>
               </div>
             </div>
           </form>
         </div>
         <div class="modal-footer bg-white border-top px-3 py-2">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button>
-          <button type="submit" form="blankForm" class="btn btn-success fw-bold px-4"><i class="fas fa-file-pdf me-1"></i> สร้าง PDF</button>
+          <button type="submit" form="blankForm" class="btn btn-success fw-bold px-4" id="blankSubmitBtn"><i class="fas fa-file-pdf me-1"></i> สร้าง PDF</button>
         </div>
       </div>
     </div>
@@ -492,6 +521,7 @@ INV-6902"></textarea>
     let dataModal;
     let createModal;
     let blankFormModal;
+    let blankQueue = [];
     let currentSort = { key: 'runId', order: 'desc' };
 
     async function callApi(action, payload = {}) {
@@ -649,10 +679,12 @@ INV-6902"></textarea>
 
     function openBlankFormModal() {
       document.getElementById('blankForm').reset();
+      blankQueue = [];
       const signer = document.getElementById('signerHidden').value;
       document.getElementById('blankSignerDisplay').innerText = `${signer} (แทน)`;
       document.getElementById('blankPayerBox').classList.add('hidden');
       document.getElementById('blankPayeeBox').classList.add('hidden');
+      renderBlankQueue();
       blankFormModal.show();
     }
 
@@ -678,9 +710,7 @@ INV-6902"></textarea>
       }
     }
 
-    async function submitBlankForm(e) {
-      e.preventDefault();
-      const signer = document.getElementById('signerHidden').value;
+    function getCurrentBlankFormItem() {
       const includePayer = document.getElementById('blankIncludePayer').checked;
       const includePayee = document.getElementById('blankIncludePayee').checked;
       const hasStamp = document.getElementById('blankStampOption').checked;
@@ -688,7 +718,10 @@ INV-6902"></textarea>
       let payerName = "", payerId = "", payerAddress = "";
       if (includePayer) {
         const val = document.getElementById('blankPayerInput').value.trim();
-        if (!val) return Swal.fire('แจ้งเตือน', 'กรุณาเลือกหรือระบุชื่อผู้หัก (ลูกค้า)', 'warning');
+        if (!val) {
+          Swal.fire('แจ้งเตือน', 'กรุณาเลือกหรือระบุชื่อผู้หัก (ลูกค้า)', 'warning');
+          return null;
+        }
         const found = GLOBAL_DATA.payerList.find(r => r[0] === val);
         if (found) {
           payerName = found[0];
@@ -702,7 +735,10 @@ INV-6902"></textarea>
       let payeeName = "", payeeId = "", payeeAddress = "";
       if (includePayee) {
         const val = document.getElementById('blankPayeeInput').value.trim();
-        if (!val) return Swal.fire('แจ้งเตือน', 'กรุณาเลือกหรือระบุชื่อผู้ถูกหัก (ผู้รับเงิน)', 'warning');
+        if (!val) {
+          Swal.fire('แจ้งเตือน', 'กรุณาเลือกหรือระบุชื่อผู้ถูกหัก (ผู้รับเงิน)', 'warning');
+          return null;
+        }
         const found = GLOBAL_DATA.payeeList.find(r => r[0] === val);
         if (found) {
           payeeName = found[0];
@@ -713,32 +749,104 @@ INV-6902"></textarea>
         }
       }
 
+      return { hasStamp, payerName, payerId, payerAddress, payeeName, payeeId, payeeAddress };
+    }
+
+    function addToBlankQueue() {
+      if (blankQueue.length >= 20) {
+        return Swal.fire('แจ้งเตือน', 'เพิ่มได้สูงสุด 20 ใบต่อครั้ง', 'warning');
+      }
+      const item = getCurrentBlankFormItem();
+      if (!item) return;
+
+      blankQueue.push(item);
+      document.getElementById('blankPayerInput').value = "";
+      document.getElementById('blankPayeeInput').value = "";
+      renderBlankQueue();
+    }
+
+    function removeBlankQueueItem(index) {
+      blankQueue.splice(index, 1);
+      renderBlankQueue();
+    }
+
+    function clearBlankQueue() {
+      blankQueue = [];
+      renderBlankQueue();
+    }
+
+    function renderBlankQueue() {
+      const section = document.getElementById('blankQueueSection');
+      const countEl = document.getElementById('blankQueueCount');
+      const tbody = document.getElementById('blankQueueBody');
+      const btn = document.getElementById('blankSubmitBtn');
+
+      countEl.innerText = blankQueue.length;
+      if (blankQueue.length === 0) {
+        section.classList.add('hidden');
+        tbody.innerHTML = "";
+        btn.innerHTML = '<i class="fas fa-file-pdf me-1"></i> สร้าง PDF';
+      } else {
+        section.classList.remove('hidden');
+        tbody.innerHTML = blankQueue.map((item, idx) => `
+          <tr>
+            <td class="text-center">${idx + 1}</td>
+            <td class="text-truncate" style="max-width: 180px;" title="${item.payerName || '-'}">${item.payerName || '<span class="text-muted">-</span>'}</td>
+            <td class="text-truncate" style="max-width: 180px;" title="${item.payeeName || '-'}">${item.payeeName || '<span class="text-muted">-</span>'}</td>
+            <td class="text-center">${item.hasStamp ? '<span class="badge bg-success">มี</span>' : '<span class="badge bg-secondary">ไม่มี</span>'}</td>
+            <td class="text-center"><button type="button" class="btn btn-sm text-danger p-0" onclick="removeBlankQueueItem(${idx})"><i class="fas fa-times"></i></button></td>
+          </tr>
+        `).join('');
+        btn.innerHTML = `<i class="fas fa-file-pdf me-1"></i> สร้าง PDF ทั้งหมด (${blankQueue.length} ใบ)`;
+      }
+    }
+
+    async function submitBlankForm(e) {
+      e.preventDefault();
+      const signer = document.getElementById('signerHidden').value;
+      let itemsToCreate = [];
+
+      if (blankQueue.length > 0) {
+        itemsToCreate = [...blankQueue];
+      } else {
+        const singleItem = getCurrentBlankFormItem();
+        if (!singleItem) return;
+        itemsToCreate = [singleItem];
+      }
+
       blankFormModal.hide();
-      document.getElementById('loadingText').innerText = "กำลังสร้างฟอร์มเปล่า...";
+      document.getElementById('loadingText').innerText = `กำลังสร้างฟอร์มเปล่า ${itemsToCreate.length} ใบ...`;
       document.getElementById('loader').classList.remove('hidden');
 
       try {
-        const res = await callApi('createBlankForm', {
-          signer,
-          hasStamp,
-          payerName,
-          payerId,
-          payerAddress,
-          payeeName,
-          payeeId,
-          payeeAddress
-        });
+        const res = await callApi('createBlankForm', { signer, items: itemsToCreate });
         document.getElementById('loader').classList.add('hidden');
-        if (res.success) {
-          Swal.fire({
-            title: 'สำเร็จ!',
-            text: 'สร้างฟอร์มเปล่าเรียบร้อยแล้ว',
-            icon: 'success',
-            confirmButtonText: 'เปิด PDF',
-            confirmButtonColor: '#198754'
-          }).then(() => window.open(res.url, "_blank"));
+        if (res.success && res.files && res.files.length > 0) {
+          if (res.files.length === 1) {
+            Swal.fire({
+              title: 'สำเร็จ!',
+              text: 'สร้างฟอร์มเปล่าเรียบร้อยแล้ว',
+              icon: 'success',
+              confirmButtonText: 'เปิด PDF',
+              confirmButtonColor: '#198754'
+            }).then(() => window.open(res.files[0].url, "_blank"));
+          } else {
+            const listHtml = res.files.map((f, i) => `
+              <div class="d-flex justify-content-between align-items-center border-bottom py-2 text-start">
+                <span class="small text-truncate me-2" style="max-width: 280px;" title="${f.label}">${i + 1}. ${f.label}</span>
+                <a href="${f.url}" target="_blank" class="btn btn-sm btn-primary py-0 px-2 flex-shrink-0"><i class="fas fa-file-pdf me-1"></i>เปิด</a>
+              </div>
+            `).join('');
+            Swal.fire({
+              title: `สร้างสำเร็จ ${res.files.length} ใบ!`,
+              html: `<div style="max-height: 280px; overflow-y: auto;">${listHtml}</div>`,
+              icon: 'success',
+              confirmButtonText: 'ปิด',
+              confirmButtonColor: '#198754'
+            });
+          }
         } else {
-          Swal.fire('Error', res.error, 'error');
+          Swal.fire('Error', res.error || 'เกิดข้อผิดพลาด', 'error');
         }
       } catch (err) {
         document.getElementById('loader').classList.add('hidden');
